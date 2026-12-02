@@ -3,7 +3,6 @@ import SwiftUI
 
 struct D1ResultSection: View {
     let result: D1QueryResult
-    var footer: LocalizedStringResource?
 
     var body: some View {
         Section {
@@ -14,10 +13,6 @@ struct D1ResultSection: View {
             }
         } header: {
             Text(.storageD1Results(result.rows.count.formatted()))
-        } footer: {
-            if let footer {
-                Text(footer)
-            }
         }
     }
 }

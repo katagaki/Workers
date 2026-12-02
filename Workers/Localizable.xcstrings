@@ -13861,41 +13861,6 @@
         }
       }
     },
-    "Storage.D1.PreviewFooter" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Showing up to the first 100 rows."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初の最大100行を表示しています。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "처음 최대 100개 행을 표시합니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多显示前 100 行。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多顯示前 100 列。"
-          }
-        }
-      }
-    },
     "Storage.D1.Query" : {
       "extractionState" : "manual",
       "localizations" : {
