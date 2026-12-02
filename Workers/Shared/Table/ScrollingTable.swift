@@ -32,6 +32,7 @@ struct ScrollingTable<Header: View, Rows: View>: View {
                         .clipped()
                     Divider()
                 }
+                .background(.bar, ignoresSafeAreaEdges: .top)
             }
         }
     }
