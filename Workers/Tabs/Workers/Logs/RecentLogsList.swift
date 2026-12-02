@@ -30,12 +30,11 @@ struct RecentLogsList: View {
             columns: ObservabilityEvent.logTableColumns,
             rows: filteredEvents.map(\.logTableRow)
         )
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .safeAreaBar(edge: .top, spacing: 0) {
             if events.error != nil, events.value != nil {
                 RefreshErrorSection(resource: events)
                     .padding()
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(.bar)
             }
         }
         .resourceStatus(

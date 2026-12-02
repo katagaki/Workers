@@ -4,24 +4,15 @@ struct LogTableRowView: View {
     let row: LogTableRow
     let columns: [LogTableColumn]
     let widths: [LogTableColumn: CGFloat]
-    let columnSpacing: CGFloat
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: columnSpacing) {
-                ForEach(columns) { column in
-                    cell(for: column)
-                        .lineLimit(1)
-                        .frame(width: widths[column], alignment: .leading)
-                }
+        TableRowLayout {
+            ForEach(columns) { column in
+                cell(for: column)
+                    .lineLimit(1)
+                    .frame(width: widths[column], alignment: .leading)
             }
-            .font(.footnote)
-            .padding(.horizontal, LogTableView.horizontalPadding)
-            .padding(.vertical, 12)
-            Divider()
         }
-        .contentShape(.rect)
-        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder

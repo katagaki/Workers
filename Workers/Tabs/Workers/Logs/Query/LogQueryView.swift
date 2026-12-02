@@ -31,14 +31,13 @@ struct LogQueryView: View {
         Group {
             if suggestions.isEmpty, let events, !events.isEmpty {
                 LogTableView(columns: ObservabilityEvent.logTableColumns, rows: events.map(\.logTableRow))
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                    .safeAreaBar(edge: .bottom, spacing: 0) {
                         if events.count >= resultLimit {
                             Text(.logsQueryLimitFooter)
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .padding()
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(.bar)
                         }
                     }
             } else {
@@ -60,7 +59,7 @@ struct LogQueryView: View {
                 }
             }
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .safeAreaBar(edge: .top, spacing: 0) {
             LogQueryEditor(queryText: $queryText, selection: $selection, isFocused: $isEditorFocused)
         }
         .scrollDismissesKeyboard(.interactively)
