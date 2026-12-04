@@ -19,12 +19,12 @@ public extension CloudflareClient {
         return (results.first?.rows ?? []).compactMap { $0.first?.stringValue }
     }
 
-    func d1TablePreview(accountId: String, databaseId: String, table: String, limit: Int = 100) async throws -> D1QueryResult {
+    func d1TableRows(accountId: String, databaseId: String, table: String, limit: Int = 100, offset: Int = 0) async throws -> D1QueryResult {
         let quotedTable = "\"" + table.replacingOccurrences(of: "\"", with: "\"\"") + "\""
         let results = try await d1Query(
             accountId: accountId,
             databaseId: databaseId,
-            sql: "SELECT * FROM \(quotedTable) LIMIT \(limit)"
+            sql: "SELECT * FROM \(quotedTable) LIMIT \(limit) OFFSET \(offset)"
         )
         guard let first = results.first else { throw CloudflareError.invalidResponse }
         return first

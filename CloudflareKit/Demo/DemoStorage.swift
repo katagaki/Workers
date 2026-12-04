@@ -70,7 +70,14 @@ enum DemoStorage {
         let lowered = sql.lowercased()
         if lowered.contains("sqlite_master") {
             columns = ["name"]
-            rows = [["accounts"], ["clubs"], ["sessions"]]
+            rows = [["accounts"], ["attendance"], ["clubs"], ["sessions"]]
+        } else if lowered.contains("attendance") {
+            columns = ["id", "student_id", "club", "checked_in_at", "note"]
+            let schools = ["Abydos", "Millennium", "Gehenna", "Trinity"]
+            let allRows: [[Any]] = (1...240).map { number in
+                [number, number % 12 + 1, schools[number % schools.count], DemoData.ago(hours: Double(number)), number.isMultiple(of: 5) ? NSNull() : "Present"]
+            }
+            rows = Array(allRows.dropFirst(pageOffset(in: lowered)).prefix(pageLimit(in: lowered) ?? allRows.count))
         } else if lowered.contains("clubs") {
             columns = ["id", "name", "school", "members"]
             rows = [
@@ -95,5 +102,18 @@ enum DemoStorage {
             "meta": ["duration": 0.42, "rows_read": rows.count, "rows_written": 0, "changes": 0],
             "success": true
         ]])
+    }
+
+    private static func pageLimit(in sql: String) -> Int? {
+        number(after: "limit ", in: sql)
+    }
+
+    private static func pageOffset(in sql: String) -> Int {
+        number(after: "offset ", in: sql) ?? 0
+    }
+
+    private static func number(after keyword: String, in sql: String) -> Int? {
+        guard let range = sql.range(of: keyword) else { return nil }
+        return Int(sql[range.upperBound...].prefix { $0.isNumber })
     }
 }

@@ -20,7 +20,7 @@ struct WorkerLogsView: View {
                 LiveTailView(client: client, accountId: accountId, scriptName: scriptName)
             }
         }
-        .safeAreaInset(edge: .top) {
+        .safeAreaBar(edge: .top) {
             Picker(.logsSource, selection: $mode) {
                 Text(.logsRecent).tag(LogMode.recent)
                 Text(.logsQuery).tag(LogMode.query)

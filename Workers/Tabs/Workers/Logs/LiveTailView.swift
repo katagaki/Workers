@@ -19,13 +19,12 @@ struct LiveTailView: View {
 
     var body: some View {
         LogTableView(columns: TailEvent.logTableColumns, rows: events.map(\.logTableRow))
-            .safeAreaInset(edge: .top, spacing: 0) {
+            .safeAreaBar(edge: .top, spacing: 0) {
                 if let tailError {
                     Label(tailError, systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.secondary)
                         .padding()
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.bar)
                 }
             }
         .overlay {
