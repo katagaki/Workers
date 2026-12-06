@@ -77,6 +77,9 @@ enum DemoRouter {
         if parts.first == "ai" {
             return DemoAIPlayground.response(method: method, parts: parts, body: body)
         }
+        if parts.first == "builds" {
+            return DemoBuilds.shared.response(method: method, parts: parts, body: body)
+        }
         switch (method, parts) {
         case ("GET", ["workers", "scripts"]):
             return envelope(DemoData.scripts.map(DemoResources.script))

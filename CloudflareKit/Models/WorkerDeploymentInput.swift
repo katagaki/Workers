@@ -11,10 +11,25 @@ public struct WorkerDeploymentInput: Encodable, Sendable {
         }
     }
 
+    public struct Annotations: Encodable, Sendable {
+        public let message: String
+
+        enum CodingKeys: String, CodingKey {
+            case message = "workers/message"
+        }
+
+        public init(message: String) {
+            self.message = message
+        }
+    }
+
     public let strategy = "percentage"
     public let versions: [Version]
+    public let annotations: Annotations?
 
-    public init(versions: [Version]) {
+    public init(versions: [Version], message: String? = nil) {
         self.versions = versions
+        let trimmed = message?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        self.annotations = trimmed.isEmpty ? nil : Annotations(message: trimmed)
     }
 }
