@@ -124,7 +124,7 @@ struct WorkerGradualDeploymentSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.sharedCancel) { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                         .disabled(isDeploying)
                 }
                 ToolbarItem(placement: .confirmationAction) {

@@ -46,7 +46,7 @@ struct WorkerDeploymentConfirmation: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.sharedCancel) { dismiss() }.disabled(isDeploying)
+                    Button(role: .cancel) { dismiss() }.disabled(isDeploying)
                 }
             }
             .interactiveDismissDisabled(isDeploying)

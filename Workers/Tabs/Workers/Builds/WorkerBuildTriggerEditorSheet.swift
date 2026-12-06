@@ -99,7 +99,7 @@ struct WorkerBuildTriggerEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.sharedCancel) { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                         .disabled(isSaving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
