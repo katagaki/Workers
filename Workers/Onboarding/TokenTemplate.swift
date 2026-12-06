@@ -6,6 +6,7 @@ enum TokenTemplate {
         ("account_settings", "read"),
         ("user_details", "read"),
         ("workers_scripts", "edit"),
+        ("workers_ci", "edit"),
         ("workers_tail", "read"),
         ("workers_observability", "read"),
         ("workers_observability", "edit"),

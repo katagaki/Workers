@@ -131,6 +131,7 @@ struct OperationTests {
         precondition(restored.value == "high")
         try await testR2Requests(client: client, fixtures: fixtures)
         try await testR2Demo(demo: demo)
+        try await testBuildsAndDeployments(client: client, fixtures: fixtures, demo: demo)
         print("Operation request tests passed")
     }
 
@@ -298,5 +299,78 @@ struct OperationTests {
         try await demo.r2CreateFolder(accountId: account, bucketName: bucket, prefix: "empty/")
         let updated = try await demo.r2Objects(accountId: account, bucketName: bucket)
         precondition(updated.folders.sorted() == ["empty/", "notices/"])
+    }
+
+    private static func testBuildsAndDeployments(
+        client: CloudflareClient,
+        fixtures: RequestFixtures,
+        demo: CloudflareClient
+    ) async throws {
+        fixtures.enqueue(json: #"{"success":true,"result":{"id":"deployment-msg","created_on":"2026-10-11T01:00:00Z","annotations":{"workers/message":"Canary 10%"},"versions":[{"version_id":"first","percentage":90},{"version_id":"second","percentage":10}]}}"#)
+        let annotated = try await client.deployWorkerVersions(
+            accountId: "account",
+            scriptName: "script",
+            versions: [.init(versionId: "first", percentage: 90), .init(versionId: "second", percentage: 10)],
+            message: "  Canary 10%  "
+        )
+        precondition(annotated.annotations?.message == "Canary 10%")
+        let deployBody = try JSONSerialization.jsonObject(with: fixtures.lastRequest.httpBody!) as! [String: Any]
+        let annotations = deployBody["annotations"] as? [String: Any]
+        precondition(annotations?["workers/message"] as? String == "Canary 10%")
+
+        let parsedPlain = GitHubRepositoryInfo.parseRepositoryReference("octocat/hello-world")
+        precondition(parsedPlain?.owner == "octocat" && parsedPlain?.name == "hello-world")
+        let parsedURL = GitHubRepositoryInfo.parseRepositoryReference("https://github.com/octocat/hello-world.git")
+        precondition(parsedURL?.owner == "octocat" && parsedURL?.name == "hello-world")
+        precondition(GitHubRepositoryInfo.parseRepositoryReference("not-a-repo") == nil)
+
+        fixtures.enqueue(json: #"{"id":1296269,"name":"hello-world","default_branch":"main","owner":{"id":583231,"login":"octocat"}}"#)
+        let repoInfo = try await client.resolveGitHubRepository(owner: "octocat", name: "hello-world")
+        precondition(repoInfo.ownerId == "583231" && repoInfo.repositoryId == "1296269" && repoInfo.defaultBranch == "main")
+        precondition(fixtures.lastRequest.url?.absoluteString == "https://api.github.com/repos/octocat/hello-world")
+
+        fixtures.enqueue(json: #"{"success":true,"result":{"repo_connection_uuid":"conn-1","provider_type":"github","provider_account_id":"583231","provider_account_name":"octocat","repo_id":"1296269","repo_name":"hello-world"}}"#)
+        let connection = try await client.upsertBuildRepoConnection(
+            accountId: "account",
+            input: WorkerBuildRepoConnectionInput(
+                providerAccountId: "583231",
+                providerAccountName: "octocat",
+                repoId: "1296269",
+                repoName: "hello-world"
+            )
+        )
+        precondition(connection.repoConnectionUuid == "conn-1")
+        precondition(fixtures.lastRequest.httpMethod == "PUT")
+        precondition(fixtures.lastRequest.url?.path == "/client/v4/accounts/account/builds/repos/connections")
+
+        fixtures.enqueue(json: #"{"success":true,"result":{"trigger_uuid":"trig-1","external_script_id":"tag-1","trigger_name":"Production","build_command":"npm run build","deploy_command":"npx wrangler deploy","root_directory":"/","branch_includes":["main"],"branch_excludes":[],"path_includes":["*"],"path_excludes":[],"build_caching_enabled":true,"build_token_uuid":"tok-1"}}"#)
+        let trigger = try await client.createBuildTrigger(
+            accountId: "account",
+            input: WorkerBuildTriggerInput(
+                externalScriptId: "tag-1",
+                repoConnectionUuid: "conn-1",
+                triggerName: "Production",
+                buildCommand: "npm run build",
+                deployCommand: "npx wrangler deploy",
+                buildTokenUuid: "tok-1"
+            )
+        )
+        precondition(trigger.triggerUuid == "trig-1")
+        precondition(fixtures.lastRequest.httpMethod == "POST")
+        precondition(fixtures.lastRequest.url?.path == "/client/v4/accounts/account/builds/triggers")
+
+        fixtures.enqueue(json: #"{"success":true,"result":{"build_uuid":"build-1","status":"queued"}}"#)
+        let buildRun = try await client.startWorkerBuild(accountId: "account", triggerId: "trig-1", branch: "main")
+        precondition(buildRun.buildUuid == "build-1")
+        precondition(fixtures.lastRequest.url?.path == "/client/v4/accounts/account/builds/triggers/trig-1/builds")
+
+        let scripts = try await demo.workerScripts(accountId: "8d2c4f1e9a7b4c3d5e6f708192a3b4c5")
+        let gateway = scripts.first { $0.name == "schale-gateway" }!
+        precondition(gateway.tag != nil)
+        let demoTriggers = try await demo.workerBuildTriggers(accountId: "8d2c4f1e9a7b4c3d5e6f708192a3b4c5", scriptTag: gateway.tag!)
+        precondition(demoTriggers.count == 1)
+        precondition(demoTriggers[0].repoConnection?.fullName == "kivotos-cloud/schale-gateway")
+        let demoTokens = try await demo.workerBuildTokens(accountId: "8d2c4f1e9a7b4c3d5e6f708192a3b4c5")
+        precondition(!demoTokens.isEmpty)
     }
 }

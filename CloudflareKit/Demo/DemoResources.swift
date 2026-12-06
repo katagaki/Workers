@@ -4,6 +4,7 @@ enum DemoResources {
     static func script(_ script: DemoData.Script) -> [String: Any] {
         [
             "id": script.name,
+            "tag": DemoData.hex(DemoData.stableHash(script.name)),
             "created_on": DemoData.ago(hours: script.modifiedHoursAgo + 24 * 90),
             "modified_on": DemoData.ago(hours: script.modifiedHoursAgo),
             "usage_model": "standard",

@@ -76,7 +76,7 @@ struct WorkerDetailView: View {
                 NavigationLink(value: WorkersDestination.logs(scriptName: script.name)) {
                     SettingsLabel(title: .logsTitle, systemImage: "text.alignleft", color: .blue)
                 }
-                NavigationLink(value: WorkersDestination.deployments(scriptName: script.name)) {
+                NavigationLink(value: WorkersDestination.deployments(scriptName: script.name, scriptTag: script.tag)) {
                     SettingsLabel(title: .workersDeploymentsTitle, systemImage: "arrow.up", color: .green)
                 }
                 NavigationLink(value: WorkersDestination.versions(scriptName: script.name)) {
@@ -96,6 +96,9 @@ struct WorkerDetailView: View {
                 }
                 NavigationLink(value: WorkersDestination.triggers(scriptName: script.name)) {
                     SettingsLabel(title: .workersTriggersTitle, systemImage: "bolt.fill", color: .orange)
+                }
+                NavigationLink(value: WorkersDestination.builds(scriptName: script.name, scriptTag: script.tag)) {
+                    SettingsLabel(title: .workersBuildsTitle, systemImage: "chevron.left.forwardslash.chevron.right", color: .purple)
                 }
             }
         }
