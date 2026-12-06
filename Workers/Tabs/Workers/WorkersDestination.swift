@@ -3,7 +3,8 @@ import SwiftUI
 
 enum WorkersDestination: Hashable {
     case logs(scriptName: String)
-    case deployments(scriptName: String)
+    case deployments(scriptName: String, scriptTag: String?)
+    case builds(scriptName: String, scriptTag: String?)
     case versions(scriptName: String)
     case bindings(scriptName: String)
     case triggers(scriptName: String)
@@ -15,8 +16,10 @@ enum WorkersDestination: Hashable {
         switch self {
         case .logs(let scriptName):
             WorkerLogsView(client: client, accountId: accountId, scriptName: scriptName)
-        case .deployments(let scriptName):
-            WorkerDeploymentsView(client: client, accountId: accountId, scriptName: scriptName)
+        case .deployments(let scriptName, let scriptTag):
+            WorkerDeploymentsView(client: client, accountId: accountId, scriptName: scriptName, scriptTag: scriptTag)
+        case .builds(let scriptName, let scriptTag):
+            WorkerBuildsView(client: client, accountId: accountId, scriptName: scriptName, scriptTag: scriptTag)
         case .versions(let scriptName):
             WorkerVersionsView(client: client, accountId: accountId, scriptName: scriptName)
         case .bindings(let scriptName):

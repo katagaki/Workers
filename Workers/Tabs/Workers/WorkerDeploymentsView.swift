@@ -5,15 +5,17 @@ struct WorkerDeploymentsView: View {
     let client: CloudflareClient
     let accountId: String
     let scriptName: String
+    let scriptTag: String?
 
     @State private var deployments: CachedResource<[WorkerDeployment]>
     @State private var pendingAction: WorkerDeploymentAction?
     @State private var isShowingGradualDeployment = false
 
-    init(client: CloudflareClient, accountId: String, scriptName: String) {
+    init(client: CloudflareClient, accountId: String, scriptName: String, scriptTag: String? = nil) {
         self.client = client
         self.accountId = accountId
         self.scriptName = scriptName
+        self.scriptTag = scriptTag
         _deployments = State(initialValue: CachedResource(key: "worker-deployments-\(accountId)-\(scriptName)"))
     }
 
@@ -32,6 +34,12 @@ struct WorkerDeploymentsView: View {
     var body: some View {
         List {
             RefreshErrorSection(resource: deployments)
+
+            Section {
+                NavigationLink(value: WorkersDestination.builds(scriptName: scriptName, scriptTag: scriptTag)) {
+                    SettingsLabel(title: .workersBuildsTitle, systemImage: "chevron.left.forwardslash.chevron.right", color: .purple)
+                }
+            }
 
             if let activeDeployment {
                 Section(.workersDeploymentsActive) {
