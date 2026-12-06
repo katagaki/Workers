@@ -7,31 +7,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change whether Cloudflare is paused for %@? Pausing bypasses Cloudflare protection and caching."
+            "value": "Pause or resume Cloudflare for %@? Pausing bypasses protection and caching."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更改是否为 %@ 暂停 Cloudflare？暂停会绕过 Cloudflare 的保护和缓存。"
+            "value": "暂停或恢复 %@ 的 Cloudflare？暂停将绕过保护和缓存。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@의 Cloudflare 일시 중지 여부를 변경할까요? 일시 중지하면 Cloudflare 보호 및 캐시를 우회합니다."
+            "value": "%@의 Cloudflare를 일시 중지하거나 재개하시겠습니까? 일시 중지하면 보호와 캐싱이 우회됩니다."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "變更是否為 %@ 暫停 Cloudflare？暫停會略過 Cloudflare 的保護和快取。"
+            "value": "暫停或恢復 %@ 的 Cloudflare？暫停將略過保護和快取。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@でCloudflareを一時停止するか変更しますか？一時停止するとCloudflareの保護とキャッシュが無効になります。"
+            "value": "%@ の Cloudflare を一時停止または再開しますか？一時停止中は保護とキャッシュが無効になります。"
           }
         }
       }
@@ -427,31 +427,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deploy the previous deployment for %@? This immediately changes live traffic and does not roll back databases or other resources."
+            "value": "Roll back %@ to its previous deployment? Live traffic changes immediately; databases aren't restored."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为 %@ 应用上一次部署？这会立即更改线上流量，不会回滚数据库或其他资源。"
+            "value": "将 %@ 回滚到上一个部署？实时流量会立即切换，数据库不会恢复。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "為 %@ 套用上一次部署？這會立即變更線上流量，不會還原資料庫或其他資源。"
+            "value": "將 %@ 還原至上一個部署？即時流量會立即切換，資料庫不會還原。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@の前のデプロイを適用しますか？稼働中のトラフィックはすぐに変更されます。データベースなどのリソースは復元されません。"
+            "value": "%@ を前のデプロイに戻しますか？トラフィックは即座に切り替わり、データベースは復元されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@의 이전 배포를 적용할까요? 실제 트래픽이 즉시 변경되며 데이터베이스나 다른 리소스는 복원되지 않습니다."
+            "value": "%@을(를) 이전 배포로 롤백하시겠습니까? 실시간 트래픽이 즉시 변경되며 데이터베이스는 복원되지 않습니다."
           }
         }
       }
@@ -1337,31 +1337,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Under Attack Mode for %@? Visitors may receive a security challenge."
+            "value": "Change Under Attack Mode for %@? Visitors may see a security challenge."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更改 %@ 的 Under Attack 模式？访客可能需要完成安全验证。"
+            "value": "更改 %@ 的 Under Attack 模式？访客可能会看到安全质询。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "變更 %@ 的 Under Attack 模式？訪客可能需要完成安全驗證。"
+            "value": "變更 %@ 的 Under Attack 模式？訪客可能會看到安全性驗證。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@のUnder Attackモードを変更しますか？訪問者にセキュリティチャレンジが表示される場合があります。"
+            "value": "%@ の Under Attack モードを変更しますか？訪問者にセキュリティチャレンジが表示される場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@의 Under Attack 모드를 변경할까요? 방문자에게 보안 챌린지가 표시될 수 있습니다."
+            "value": "%@의 Under Attack 모드를 변경하시겠습니까? 방문자에게 보안 확인이 표시될 수 있습니다."
           }
         }
       }
@@ -1652,31 +1652,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requires Workers AI Read. If access is denied, update the permissions on your API token."
+            "value": "Requires Workers AI: Read permission."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要 Workers AI Read 权限。如果访问被拒绝，请更新 API 令牌权限。"
+            "value": "需要 Workers AI: Read 权限。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要 Workers AI Read 權限。如果存取遭拒，請更新 API 權杖權限。"
+            "value": "需要 Workers AI: Read 權限。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workers AI Read権限が必要です。アクセスが拒否された場合は、APIトークンの権限を更新してください。"
+            "value": "Workers AI: Read 権限が必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workers AI Read 권한이 필요합니다. 접근이 거부되면 API 토큰의 권한을 업데이트하세요."
+            "value": "Workers AI: Read 권한이 필요합니다."
           }
         }
       }
@@ -1967,31 +1967,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prompts are sent to Cloudflare. Generation uses the selected account’s Workers AI quota and may incur charges."
+            "value": "Prompts are sent to Cloudflare and use this account's Workers AI quota."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "提示词会发送至 Cloudflare。生成会使用所选账户的 Workers AI 配额，并可能产生费用。"
+            "value": "提示词会发送至 Cloudflare，并消耗此账号的 Workers AI 配额。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "提示詞會傳送至 Cloudflare。生成會使用所選帳戶的 Workers AI 配額，並可能產生費用。"
+            "value": "提示詞會傳送至 Cloudflare，並消耗此帳號的 Workers AI 配額。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プロンプトはCloudflareに送信されます。生成には選択したアカウントのWorkers AI割り当てが使用され、料金が発生する場合があります。"
+            "value": "プロンプトはCloudflareに送信され、このアカウントのWorkers AIクォータを使用します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "프롬프트는 Cloudflare로 전송됩니다. 생성 시 선택한 계정의 Workers AI 할당량을 사용하며 요금이 발생할 수 있습니다."
+            "value": "프롬프트는 Cloudflare로 전송되며 이 계정의 Workers AI 할당량을 사용합니다."
           }
         }
       }
@@ -2002,31 +2002,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demo responses use sample data and do not consume Workers AI quota."
+            "value": "Demo mode uses sample responses and doesn't use your quota."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "演示响应使用示例数据，不消耗 Workers AI 配额。"
+            "value": "演示模式使用示例回复，不消耗配额。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "示範回應使用範例資料，不消耗 Workers AI 配額。"
+            "value": "示範模式使用範例回覆，不消耗配額。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "デモの応答はサンプルデータを使用し、Workers AIの割り当てを消費しません。"
+            "value": "デモモードではサンプル応答を表示し、クォータは消費されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "데모 응답은 샘플 데이터를 사용하며 Workers AI 할당량을 소비하지 않습니다."
+            "value": "데모 모드에서는 샘플 응답을 표시하며 할당량을 사용하지 않습니다."
           }
         }
       }
@@ -2037,31 +2037,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Roll Back to This Deployment"
+            "value": "Roll Back"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "回滚到此部署"
+            "value": "回滚"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "還原至此部署"
+            "value": "還原"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このデプロイに戻す"
+            "value": "ロールバック"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 배포로 롤백"
+            "value": "롤백"
           }
         }
       }
@@ -2072,31 +2072,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deploy This Version"
+            "value": "Deploy Version"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "部署此版本"
+            "value": "部署版本"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "部署此版本"
+            "value": "部署版本"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このバージョンをデプロイ"
+            "value": "バージョンをデプロイ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 버전 배포"
+            "value": "버전 배포"
           }
         }
       }
@@ -2107,31 +2107,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This immediately replaces the active deployment and changes traffic across its routes and domains. Database contents are not restored. Cloudflare may block incompatible versions or changed secrets."
+            "value": "Replaces the active deployment immediately. Databases aren't rolled back, and incompatible versions may be blocked."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这会立即替换当前部署，并更改其路由和域名的流量。数据库内容不会恢复。Cloudflare 可能会阻止不兼容的版本或密钥变更。"
+            "value": "将立即替换当前部署。数据库不会回滚，不兼容的版本可能会被阻止。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這會立即取代目前的部署，並變更其路由和網域的流量。資料庫內容不會還原。Cloudflare 可能會阻止不相容的版本或密鑰變更。"
+            "value": "將立即取代目前的部署。資料庫不會還原，不相容的版本可能會被阻擋。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在のデプロイがすぐに置き換えられ、ルートとドメインのトラフィックが変更されます。データベースの内容は復元されません。互換性のないバージョンやシークレットの変更により、Cloudflareがデプロイを拒否する場合があります。"
+            "value": "現在のデプロイを即座に置き換えます。データベースは復元されず、互換性のないバージョンは拒否される場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "현재 배포가 즉시 교체되고 경로 및 도메인의 트래픽이 변경됩니다. 데이터베이스 내용은 복원되지 않습니다. 호환되지 않는 버전이나 변경된 시크릿으로 인해 Cloudflare가 배포를 차단할 수 있습니다."
+            "value": "현재 배포를 즉시 교체합니다. 데이터베이스는 복원되지 않으며 호환되지 않는 버전은 차단될 수 있습니다."
           }
         }
       }
@@ -2142,31 +2142,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requires Workers Scripts Edit or the Workers Editor role. Existing read-only tokens need updated permissions."
+            "value": "Requires Workers Scripts: Edit permission."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要 Workers Scripts Edit 权限或 Workers Editor 角色。现有只读令牌需要更新权限。"
+            "value": "需要 Workers Scripts: Edit 权限。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要 Workers Scripts Edit 權限或 Workers Editor 角色。現有唯讀權杖需要更新權限。"
+            "value": "需要 Workers Scripts: Edit 權限。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workers Scripts Edit権限またはWorkers Editorロールが必要です。既存の読み取り専用トークンは権限を更新する必要があります。"
+            "value": "Workers Scripts: Edit 権限が必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workers Scripts Edit 권한 또는 Workers Editor 역할이 필요합니다. 기존 읽기 전용 토큰의 권한을 업데이트해야 합니다."
+            "value": "Workers Scripts: Edit 권한이 필요합니다."
           }
         }
       }
@@ -2177,31 +2177,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switching accounts isn't available in demo mode. Exit demo mode and sign in with an API token to switch accounts."
+            "value": "Exit demo mode and sign in to switch accounts."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "デモモードではアカウントを切り替えられません。アカウントを切り替えるには、デモモードを終了して API トークンでサインインしてください。"
+            "value": "アカウントを切り替えるには、デモモードを終了してサインインしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "데모 모드에서는 계정을 전환할 수 없습니다. 계정을 전환하려면 데모 모드를 종료하고 API 토큰으로 로그인하세요."
+            "value": "계정을 전환하려면 데모 모드를 종료하고 로그인하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "演示模式下无法切换账户。请退出演示模式并使用 API 令牌登录以切换账户。"
+            "value": "退出演示模式并登录后即可切换账号。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "展示模式下無法切換帳號。請結束展示模式並使用 API 權杖登入以切換帳號。"
+            "value": "結束示範模式並登入後即可切換帳號。"
           }
         }
       }
@@ -2422,31 +2422,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Models with recorded Workers AI requests in the selected period. Counts include account activity from Workers, Pages, and the REST API."
+            "value": "Models used in this period across Workers, Pages, and the REST API."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択期間に Workers AI リクエストが記録されたモデルです。Workers、Pages、REST API によるアカウントの使用を含みます。"
+            "value": "この期間にWorkers、Pages、REST APIで利用されたモデルです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택한 기간에 Workers AI 요청이 기록된 모델입니다. Workers, Pages 및 REST API의 계정 사용량을 포함합니다."
+            "value": "이 기간 동안 Workers, Pages, REST API에서 사용된 모델입니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "所选期间内有 Workers AI 请求记录的模型。包括账户中 Workers、Pages 和 REST API 的使用量。"
+            "value": "此期间在 Workers、Pages 和 REST API 中使用过的模型。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "所選期間內有 Workers AI 請求記錄的模型。包含帳戶中 Workers、Pages 和 REST API 的用量。"
+            "value": "此期間在 Workers、Pages 和 REST API 中使用過的模型。"
           }
         }
       }
@@ -3087,31 +3087,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This rule has advanced action settings. They are preserved when saving. Change the action or its settings in the Cloudflare Dashboard."
+            "value": "Advanced settings are preserved when saving. Edit them in the Cloudflare Dashboard."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このルールには高度なアクション設定があります。保存時に設定は保持されます。アクションやその設定は Cloudflare ダッシュボードで変更してください。"
+            "value": "高度な設定は保存時に保持されます。変更はCloudflareダッシュボードで行ってください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 규칙에는 고급 동작 설정이 있습니다. 저장할 때 유지됩니다. Cloudflare 대시보드에서 동작이나 설정을 변경하세요."
+            "value": "고급 설정은 저장 시 유지됩니다. Cloudflare 대시보드에서 수정하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此规则包含高级操作设置，保存时会保留这些设置。请在 Cloudflare 控制台中更改操作或其设置。"
+            "value": "保存时会保留高级设置。请在 Cloudflare 仪表盘中修改。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此規則包含進階動作設定，儲存時會保留這些設定。請在 Cloudflare 儀表板中變更動作或其設定。"
+            "value": "儲存時會保留進階設定。請在 Cloudflare 儀表板中修改。"
           }
         }
       }
@@ -3612,31 +3612,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rules run in this order. Tap a rule to edit it. Use Edit to change the order."
+            "value": "Rules run top to bottom. Tap to edit, or use Edit to reorder."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ルールはこの順序で実行されます。タップで編集し、「編集」で順序を変更できます。"
+            "value": "ルールは上から順に実行されます。タップで編集、編集ボタンで並べ替えできます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "규칙은 이 순서대로 실행됩니다. 규칙을 탭하여 편집하세요. 편집 버튼으로 순서를 변경할 수 있습니다."
+            "value": "규칙은 위에서 아래로 실행됩니다. 탭하여 편집하거나 편집 버튼으로 순서를 바꾸세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "规则按此顺序执行。轻点规则进行编辑，使用“编辑”更改顺序。"
+            "value": "规则按从上到下的顺序执行。轻点编辑，或点击“编辑”调整顺序。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "規則按此順序執行。點一下規則進行編輯，使用「編輯」變更順序。"
+            "value": "規則按由上而下的順序執行。輕點編輯，或點擊「編輯」調整順序。"
           }
         }
       }
@@ -3752,31 +3752,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This rule changed while you were editing. Close the editor, refresh, and open it again to review the latest settings."
+            "value": "This rule changed elsewhere. Close, refresh, and reopen to review."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "編集中にこのルールが変更されました。編集画面を閉じて更新し、再度開いて最新の設定を確認してください。"
+            "value": "このルールは他で変更されました。閉じて更新してから再度開いてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "편집 중에 이 규칙이 변경되었습니다. 편집기를 닫고 새로 고친 후 다시 열어 최신 설정을 확인하세요."
+            "value": "이 규칙이 다른 곳에서 변경되었습니다. 닫고 새로 고친 후 다시 열어 확인하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "编辑期间此规则已更改。请关闭编辑器、刷新并重新打开，以查看最新设置。"
+            "value": "此规则已在别处更改。请关闭、刷新后重新打开查看。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "編輯期間此規則已變更。請關閉編輯器、重新整理並再次開啟，以查看最新設定。"
+            "value": "此規則已在別處變更。請關閉、重新整理後再次開啟檢視。"
           }
         }
       }
@@ -4382,31 +4382,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exit demo mode and sign in with an API token to manage accounts."
+            "value": "Exit demo mode and sign in to manage accounts."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アカウントを管理するには、デモモードを終了して API トークンでサインインしてください。"
+            "value": "アカウントを管理するには、デモモードを終了してサインインしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "계정을 관리하려면 데모 모드를 종료하고 API 토큰으로 로그인하세요."
+            "value": "계정을 관리하려면 데모 모드를 종료하고 로그인하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请退出演示模式并使用 API 令牌登录以管理账户。"
+            "value": "退出演示模式并登录后即可管理账号。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請結束展示模式並使用 API 權杖登入以管理帳號。"
+            "value": "結束示範模式並登入後即可管理帳號。"
           }
         }
       }
@@ -4452,31 +4452,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each account uses its own API token. Tap one to edit its name, or swipe to remove it."
+            "value": "Each account uses its own token. Tap to rename, or swipe to remove."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "各アカウントは独自の API トークンを使用します。タップすると名前を編集でき、スワイプすると削除できます。"
+            "value": "各アカウントは個別のトークンを使用します。タップで名前変更、スワイプで削除できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "각 계정은 자체 API 토큰을 사용합니다. 탭하면 이름을 편집하고, 스와이프하면 제거할 수 있습니다."
+            "value": "각 계정은 별도의 토큰을 사용합니다. 탭하여 이름을 바꾸거나 스와이프하여 삭제하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每个账户使用各自的 API 令牌。轻点即可编辑名称，轻扫即可移除。"
+            "value": "每个账号使用独立的令牌。轻点重命名，轻扫移除。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每個帳號使用各自的 API 權杖。點一下即可編輯名稱，滑動即可移除。"
+            "value": "每個帳號使用獨立的權杖。輕點重新命名，滑動移除。"
           }
         }
       }
@@ -4557,31 +4557,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A name to help you identify this account. Leave it blank to use your Cloudflare profile name."
+            "value": "Optional display name. Leave blank to use your Cloudflare name."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアカウントを識別するための名前です。空欄の場合は Cloudflare のプロフィール名が使われます。"
+            "value": "表示名（任意）。空欄にするとCloudflareのアカウント名が使われます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 계정을 구분하기 위한 이름입니다. 비워 두면 Cloudflare 프로필 이름이 사용됩니다."
+            "value": "표시 이름(선택). 비워 두면 Cloudflare 프로필 이름이 사용됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用于识别此账户的名称。留空则使用 Cloudflare 个人资料名称。"
+            "value": "可选显示名称。留空则使用 Cloudflare 资料名称。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "用來識別此帳號的名稱。留空則使用 Cloudflare 個人資料名稱。"
+            "value": "選填顯示名稱。留空則使用 Cloudflare 個人資料名稱。"
           }
         }
       }
@@ -6097,31 +6097,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Update the nameservers at your registrar to these values to activate this domain."
+            "value": "Set these nameservers at your registrar to activate this domain."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このドメインを有効にするには、レジストラのネームサーバをこれらの値に更新してください。"
+            "value": "ドメインを有効化するには、レジストラでこれらのネームサーバーを設定してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 도메인을 활성화하려면 등록 기관에서 네임서버를 이 값으로 업데이트하십시오."
+            "value": "이 도메인을 활성화하려면 등록기관에서 이 네임서버를 설정하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请在你的注册商处将域名服务器更新为这些值，以激活此域名。"
+            "value": "在域名注册商处设置这些名称服务器以激活此域名。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請在你的註冊商將名稱伺服器更新為這些值，以啟用此網域。"
+            "value": "在網域註冊商處設定這些名稱伺服器以啟用此網域。"
           }
         }
       }
@@ -6307,31 +6307,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausing Cloudflare sends traffic directly to your origin without Cloudflare's protection or caching."
+            "value": "Sends traffic directly to your origin without Cloudflare protection or caching."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflare を一時停止すると、Cloudflare の保護やキャッシュを経由せずにトラフィックがオリジンに直接送信されます。"
+            "value": "Cloudflareの保護やキャッシュを経由せず、オリジンへ直接送信します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflare를 일시 정지하면 Cloudflare의 보호나 캐싱 없이 트래픽이 원본 서버로 직접 전송됩니다."
+            "value": "Cloudflare 보호 및 캐싱 없이 원본 서버로 트래픽을 직접 보냅니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "暂停 Cloudflare 会将流量直接发送到你的源服务器，不经过 Cloudflare 的保护或缓存。"
+            "value": "将流量直接发送到源站，不经过 Cloudflare 保护或缓存。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "暫停 Cloudflare 會將流量直接傳送至你的來源伺服器，不經過 Cloudflare 的保護或快取。"
+            "value": "將流量直接傳送至來源伺服器，不經過 Cloudflare 保護或快取。"
           }
         }
       }
@@ -6552,31 +6552,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All cached files for %@ will be removed. This may temporarily increase load on your origin."
+            "value": "Clears all cached files for %@. Origin load may increase temporarily."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ のキャッシュされたすべてのファイルが削除されます。一時的にオリジンの負荷が増加する場合があります。"
+            "value": "%@ のキャッシュをすべて削除します。オリジンの負荷が一時的に増える場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@의 모든 캐시된 파일이 제거됩니다. 일시적으로 원본 서버의 부하가 증가할 수 있습니다."
+            "value": "%@의 모든 캐시 파일을 삭제합니다. 원본 서버 부하가 일시적으로 늘어날 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 的所有缓存文件将被移除。这可能会暂时增加源服务器的负载。"
+            "value": "清除 %@ 的所有缓存文件。源站负载可能会暂时增加。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 的所有快取檔案將被移除。這可能會暫時增加來源伺服器的負載。"
+            "value": "清除 %@ 的所有快取檔案。來源伺服器負載可能會暫時增加。"
           }
         }
       }
@@ -8722,31 +8722,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Workers Logs in your Wrangler configuration to see recent logs here, or switch to Live to tail requests as they happen."
+            "value": "Enable Workers Logs in Wrangler to see recent logs, or switch to Live to tail requests."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wrangler の設定で Workers Logs を有効にすると最近のログがここに表示されます。または「ライブ」に切り替えてリクエストをリアルタイムで追跡できます。"
+            "value": "最近のログを見るにはWranglerでWorkers Logsを有効にするか、ライブに切り替えてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wrangler 구성에서 Workers Logs를 활성화하면 최근 로그가 여기에 표시됩니다. 또는 실시간으로 전환하여 요청을 실시간으로 추적할 수 있습니다."
+            "value": "최근 로그를 보려면 Wrangler에서 Workers Logs를 켜거나 실시간으로 전환하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Wrangler 配置中启用 Workers Logs 即可在此查看最近的日志，或切换到“实时”以在请求发生时跟踪。"
+            "value": "在 Wrangler 中启用 Workers Logs 查看近期日志，或切换到实时模式跟踪请求。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Wrangler 設定中啟用 Workers Logs 即可在此查看最近的記錄，或切換至「即時」以在請求發生時追蹤。"
+            "value": "在 Wrangler 中啟用 Workers Logs 檢視近期記錄，或切換至即時模式追蹤請求。"
           }
         }
       }
@@ -9912,31 +9912,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Text search can only be combined with OR when every side uses the same text, or every side is only text."
+            "value": "With OR, combine text searches only when both sides match text."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "テキスト検索を OR と組み合わせるには、すべての側で同じテキストを使うか、すべての側をテキストのみにしてください。"
+            "value": "ORでテキスト検索を組み合わせる場合は、両側ともテキスト検索にしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "텍스트 검색을 OR과 함께 사용하려면 모든 쪽에 같은 텍스트를 사용하거나 모든 쪽을 텍스트로만 입력하세요."
+            "value": "OR로 텍스트 검색을 결합할 때는 양쪽 모두 텍스트 검색이어야 합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "要将文本搜索与 OR 组合使用，每一侧须使用相同文本，或每一侧都仅为文本。"
+            "value": "使用 OR 组合文本搜索时，两侧都必须是文本搜索。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "要將文字搜尋與 OR 組合使用，每一側須使用相同文字，或每一側都僅為文字。"
+            "value": "使用 OR 組合文字搜尋時，兩側都必須是文字搜尋。"
           }
         }
       }
@@ -11767,31 +11767,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Free plan allows 100,000 requests per day across Workers and Pages Functions, resetting at 00:00 UTC. Requests over the limit fail."
+            "value": "100,000 requests/day across Workers and Pages Functions (resets 00:00 UTC). Requests over the limit fail."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "無料プランでは Workers と Pages Functions を合わせて1日100,000リクエストまで利用でき、UTC 0:00 にリセットされます。上限を超えたリクエストは失敗します。"
+            "value": "WorkersとPages Functions合計で1日100,000リクエストまで（UTC 0:00リセット）。超過分は失敗します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "무료 요금제는 Workers와 Pages Functions를 합쳐 하루 100,000개의 요청을 허용하며, UTC 00:00에 초기화됩니다. 한도를 초과한 요청은 실패합니다."
+            "value": "Workers 및 Pages Functions 합산 하루 100,000건(UTC 0:00 초기화). 초과 요청은 실패합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "免费套餐每天允许 Workers 和 Pages Functions 共计 100,000 个请求，于 UTC 00:00 重置。超出限制的请求将失败。"
+            "value": "Workers 与 Pages Functions 合计每日 100,000 次请求（UTC 0:00 重置），超出部分将失败。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "免費方案每天允許 Workers 與 Pages Functions 合計 100,000 個請求，於 UTC 00:00 重設。超過上限的請求將會失敗。"
+            "value": "Workers 與 Pages Functions 合計每日 100,000 次請求（UTC 0:00 重設），超出部分將失敗。"
           }
         }
       }
@@ -11837,31 +11837,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Paid plan includes 10 million requests per month. Usage is counted from the start of the month (UTC), which may not match your billing period. Requests over the included amount are billed."
+            "value": "Includes 10M requests/month (counted from the 1st, UTC). Extra requests are billed."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "有料プランには月1,000万リクエストが含まれます。使用量は月初（UTC）から集計されるため、請求期間と一致しない場合があります。含まれる量を超えたリクエストは課金されます。"
+            "value": "月1,000万リクエストが含まれます（毎月1日UTC起算）。超過分は課金されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "유료 요금제에는 매월 1,000만 개의 요청이 포함됩니다. 사용량은 매월 1일(UTC)부터 집계되므로 청구 기간과 다를 수 있습니다. 포함량을 초과한 요청에는 요금이 부과됩니다."
+            "value": "월 1,000만 건 포함(매월 1일 UTC 기준). 초과 요청은 과금됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "付费套餐每月包含 1000 万个请求。用量从每月月初（UTC）开始计算，可能与你的账单周期不一致。超出包含量的请求将被计费。"
+            "value": "每月包含 1,000 万次请求（按每月 1 日 UTC 起算），超出部分另行计费。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "付費方案每月包含 1,000 萬個請求。用量從每月月初（UTC）開始計算，可能與你的帳單週期不一致。超過包含量的請求將會計費。"
+            "value": "每月包含 1,000 萬次請求（按每月 1 日 UTC 起算），超出部分另行計費。"
           }
         }
       }
@@ -13167,31 +13167,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage your Cloudflare Workers, domains, DNS records, and Durable Objects on the go."
+            "value": "Manage your Cloudflare Workers, domains, DNS, and storage on the go."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflare の Workers、ドメイン、DNS レコード、Durable Objects をどこでも管理できます。"
+            "value": "CloudflareのWorkers、ドメイン、DNS、ストレージをどこでも管理できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "언제 어디서나 Cloudflare Workers, 도메인, DNS 레코드 및 Durable Objects를 관리하십시오."
+            "value": "어디서나 Cloudflare Workers, 도메인, DNS 및 스토리지를 관리하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "随时随地管理你的 Cloudflare Workers、域名、DNS 记录和 Durable Objects。"
+            "value": "随时随地管理你的 Cloudflare Workers、域名、DNS 与存储。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "隨時隨地管理你的 Cloudflare Workers、網域、DNS 記錄和 Durable Objects。"
+            "value": "隨時隨地管理你的 Cloudflare Workers、網域、DNS 與儲存空間。"
           }
         }
       }
@@ -13867,31 +13867,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Queries run with your API token's permissions. A token with D1 edit access can change data."
+            "value": "Runs with your token's permissions. D1 Edit tokens can modify data."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "クエリは API トークンの権限で実行されます。D1 の編集権限があるトークンではデータを変更できます。"
+            "value": "トークンの権限で実行されます。D1 Edit権限があるとデータを変更できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "쿼리는 API 토큰의 권한으로 실행됩니다. D1 편집 권한이 있는 토큰은 데이터를 변경할 수 있습니다."
+            "value": "토큰 권한으로 실행됩니다. D1 Edit 토큰은 데이터를 수정할 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查询使用 API 令牌的权限运行。具有 D1 编辑权限的令牌可以更改数据。"
+            "value": "按令牌权限执行。具有 D1 Edit 权限的令牌可修改数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "查詢會以 API 權杖的權限執行。具有 D1 編輯權限的權杖可以變更資料。"
+            "value": "依權杖權限執行。具有 D1 Edit 權限的權杖可修改資料。"
           }
         }
       }
@@ -16247,31 +16247,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This permanently deletes the Worker and all of its versions. This can't be undone."
+            "value": "Permanently deletes this Worker and all its versions. This can't be undone."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この Worker とそのすべてのバージョンが完全に削除されます。この操作は取り消せません。"
+            "value": "このWorkerとすべてのバージョンを完全に削除します。元に戻せません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 Worker와 모든 버전이 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다."
+            "value": "이 Worker와 모든 버전을 영구적으로 삭제합니다. 되돌릴 수 없습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这将永久删除此 Worker 及其所有版本。此操作无法撤销。"
+            "value": "永久删除此 Worker 及其所有版本，此操作无法撤销。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這會永久刪除此 Worker 及其所有版本。此動作無法復原。"
+            "value": "永久刪除此 Worker 及其所有版本，此操作無法復原。"
           }
         }
       }
@@ -18032,31 +18032,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The object is copied to the new name, then the original is deleted."
+            "value": "Copies the object to the new name, then deletes the original."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "オブジェクトを新しい名前でコピーしてから、元のオブジェクトを削除します。"
+            "value": "新しい名前でコピーしてから元のオブジェクトを削除します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "객체를 새 이름으로 복사한 다음 원본을 삭제합니다."
+            "value": "새 이름으로 복사한 뒤 원본 객체를 삭제합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "对象将复制为新名称，然后删除原始对象。"
+            "value": "将对象复制到新名称后删除原对象。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "物件將複製為新名稱，然後刪除原始物件。"
+            "value": "將物件複製至新名稱後刪除原物件。"
           }
         }
       }
@@ -18067,31 +18067,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every object in this folder is copied to the new name, then the originals are deleted. Large folders can take a while."
+            "value": "Copies all objects to the new folder, then deletes the originals. Large folders take longer."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このフォルダ内のすべてのオブジェクトを新しい名前でコピーしてから、元のオブジェクトを削除します。大きなフォルダでは時間がかかることがあります。"
+            "value": "フォルダ内のオブジェクトをコピーしてから元のファイルを削除します。大きいフォルダは時間がかかります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 폴더의 모든 객체를 새 이름으로 복사한 다음 원본을 삭제합니다. 큰 폴더는 시간이 걸릴 수 있습니다."
+            "value": "모든 객체를 새 폴더로 복사한 뒤 원본을 삭제합니다. 큰 폴더는 시간이 걸릴 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此文件夹中的每个对象都将复制到新名称下，然后删除原始对象。大型文件夹可能需要一些时间。"
+            "value": "将文件夹内所有对象复制到新路径后删除原对象。较大文件夹耗时更长。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此檔案夾中的每個物件都將複製到新名稱下，然後刪除原始物件。大型檔案夾可能需要一些時間。"
+            "value": "將資料夾內所有物件複製至新路徑後刪除原物件。較大資料夾耗時較長。"
           }
         }
       }
@@ -18312,31 +18312,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some selected files have the same name as objects in this folder. Uploading replaces those objects."
+            "value": "Some files match existing objects in this folder and will replace them."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択したファイルの一部は、このフォルダ内のオブジェクトと同じ名前です。アップロードするとそれらのオブジェクトが置き換えられます。"
+            "value": "既存のオブジェクトと同名のファイルは上書きされます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택한 파일 중 일부의 이름이 이 폴더의 객체와 같습니다. 업로드하면 해당 객체가 대체됩니다."
+            "value": "기존 객체와 이름이 같은 파일은 덮어씌워집니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "部分所选文件与此文件夹中的对象同名。上传将替换这些对象。"
+            "value": "部分文件与现有对象同名，上传后将覆盖原对象。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "部分所選檔案與此檔案夾中的物件同名。上傳將取代這些物件。"
+            "value": "部分檔案與現有物件同名，上傳後將覆蓋原物件。"
           }
         }
       }
@@ -18697,31 +18697,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uploads continue when you leave the app. Force quitting the app stops them."
+            "value": "Uploads continue in the background, but force-quitting stops them."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アップロードはアプリを離れても続行されます。アプリを強制終了すると停止します。"
+            "value": "バックグラウンドでもアップロードは続きますが、強制終了すると停止します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱을 나가도 업로드는 계속됩니다. 앱을 강제 종료하면 중단됩니다."
+            "value": "백그라운드에서도 업로드가 계속되지만 앱을 강제 종료하면 중단됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "离开 App 后上传会继续。强制退出 App 会停止上传。"
+            "value": "切换应用后上传会继续，但强制退出应用会中止上传。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "離開 App 後上傳會繼續。強制結束 App 會停止上傳。"
+            "value": "切換 App 後上傳會繼續，但強制結束 App 會中止上傳。"
           }
         }
       }
@@ -19257,31 +19257,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Split Traffic Between Two Versions"
+            "value": "Split Traffic"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "2つのバージョン間でトラフィックを分割"
+            "value": "トラフィックを分割"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "두 버전 간 트래픽 분할"
+            "value": "트래픽 분할"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在两个版本间分配流量"
+            "value": "分配流量"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在兩個版本間分配流量"
+            "value": "分配流量"
           }
         }
       }
@@ -19362,31 +19362,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optional note for this deployment"
+            "value": "Optional note"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このデプロイのメモ (任意)"
+            "value": "メモ (任意)"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 배포에 대한 메모 (선택)"
+            "value": "메모 (선택)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "本次部署的可选说明"
+            "value": "可选备注"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此次部署的選填說明"
+            "value": "選填備註"
           }
         }
       }
@@ -19467,31 +19467,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upload at least one version to deploy or split traffic."
+            "value": "Upload a version first to deploy or split traffic."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "デプロイまたはトラフィック分割を行うには、少なくとも1つのバージョンをアップロードしてください。"
+            "value": "デプロイやトラフィック分割を行うには、先にバージョンをアップロードしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "배포하거나 트래픽을 분할하려면 하나 이상의 버전을 업로드하세요."
+            "value": "배포하거나 트래픽을 분할하려면 먼저 버전을 업로드하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先上传至少一个版本以进行部署或流量分配。"
+            "value": "请先上传一个版本再进行部署或流量分配。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請先上傳至少一個版本以進行部署或流量分配。"
+            "value": "請先上傳一個版本再進行部署或流量分配。"
           }
         }
       }
@@ -19607,31 +19607,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Git Repository Connected"
+            "value": "No Repository Connected"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gitリポジトリが未接続"
+            "value": "リポジトリ未接続"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연결된 Git 리포지토리 없음"
+            "value": "연결된 리포지토리 없음"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未连接 Git 仓库"
+            "value": "未连接仓库"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "未連接 Git 儲存庫"
+            "value": "未連接儲存庫"
           }
         }
       }
@@ -19642,31 +19642,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connect a GitHub repository to automatically build and deploy this Worker on push."
+            "value": "Connect a GitHub repo to build and deploy on push."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHubリポジトリを接続すると、プッシュ時にこのWorkerを自動的にビルドしてデプロイできます。"
+            "value": "GitHubリポジトリを接続すると、プッシュ時に自動でビルドとデプロイを行います。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub 리포지토리를 연결하여 푸시 시 이 Worker를 자동으로 빌드하고 배포하세요."
+            "value": "GitHub 리포지토리를 연결하면 푸시 시 자동으로 빌드하고 배포합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 GitHub 仓库后，推送代码时将自动构建并部署此 Worker。"
+            "value": "连接 GitHub 仓库，推送时自动构建并部署。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "連接 GitHub 儲存庫後，推送程式碼時將自動建置並部署此 Worker。"
+            "value": "連接 GitHub 儲存庫，推送時自動建置並部署。"
           }
         }
       }
@@ -19677,31 +19677,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connect GitHub Repository"
+            "value": "Connect GitHub"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHubリポジトリを接続"
+            "value": "GitHubを接続"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub 리포지토리 연결"
+            "value": "GitHub 연결"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 GitHub 仓库"
+            "value": "连接 GitHub"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "連接 GitHub 儲存庫"
+            "value": "連接 GitHub"
           }
         }
       }
@@ -19747,31 +19747,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Install Cloudflare GitHub App"
+            "value": "Install GitHub App"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflare GitHub Appをインストール"
+            "value": "GitHub Appをインストール"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflare GitHub App 설치"
+            "value": "GitHub App 설치"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "安装 Cloudflare GitHub App"
+            "value": "安装 GitHub App"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "安裝 Cloudflare GitHub App"
+            "value": "安裝 GitHub App"
           }
         }
       }
@@ -19782,31 +19782,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Builds in Cloudflare Dashboard"
+            "value": "Open in Cloudflare Dashboard"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflareダッシュボードでビルドを開く"
+            "value": "Cloudflareダッシュボードで開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloudflare 대시보드에서 빌드 열기"
+            "value": "Cloudflare 대시보드에서 열기"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Cloudflare 仪表盘中打开构建设置"
+            "value": "在 Cloudflare 仪表盘中打开"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Cloudflare 儀表板中開啟建置設定"
+            "value": "在 Cloudflare 儀表板中開啟"
           }
         }
       }
@@ -19852,31 +19852,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your API token does not include Workers Builds Configuration access. Create an updated token to view and configure GitHub builds."
+            "value": "Add Workers Builds Configuration (Edit) to your API token to manage GitHub builds."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "APIトークンにWorkers Builds Configuration権限が含まれていません。GitHubビルドを表示・設定するには新しいトークンを作成してください。"
+            "value": "GitHubビルドを管理するには、APIトークンにWorkers Builds Configuration (Edit) を追加してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "API 토큰에 Workers Builds Configuration 권한이 없습니다. GitHub 빌드를 보고 구성하려면 새 토큰을 만드세요."
+            "value": "GitHub 빌드를 관리하려면 API 토큰에 Workers Builds Configuration (Edit) 권한을 추가하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 API 令牌缺少 Workers Builds Configuration 权限。请创建包含该权限的新令牌以查看和配置 GitHub 构建。"
+            "value": "请在 API 令牌中添加 Workers Builds Configuration (Edit) 权限以管理 GitHub 构建。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 API 權杖缺少 Workers Builds Configuration 權限。請建立包含該權限的新權杖以檢視和設定 GitHub 建置。"
+            "value": "請在 API 權杖中加入 Workers Builds Configuration (Edit) 權限以管理 GitHub 建置。"
           }
         }
       }
@@ -19887,31 +19887,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create Updated API Token"
+            "value": "Update API Token"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しいAPIトークンを作成"
+            "value": "APIトークンを更新"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "업데이트된 API 토큰 만들기"
+            "value": "API 토큰 업데이트"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "创建更新后的 API 令牌"
+            "value": "更新 API 令牌"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "建立更新後的 API 權杖"
+            "value": "更新 API 權杖"
           }
         }
       }
@@ -19922,31 +19922,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This Worker is missing its script identifier. Refresh your Workers list and try again."
+            "value": "Missing Worker ID. Refresh your Workers list and try again."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このWorkerのスクリプト識別子が見つかりません。Workers一覧を更新してから再試行してください。"
+            "value": "Worker IDが見つかりません。Workers一覧を更新して再試行してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 Worker의 스크립트 식별자가 없습니다. Workers 목록을 새로 고친 후 다시 시도하세요."
+            "value": "Worker ID가 없습니다. Workers 목록을 새로 고친 후 다시 시도하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "缺少此 Worker 的脚本标识符。请刷新 Workers 列表后重试。"
+            "value": "缺少 Worker ID。请刷新 Workers 列表后重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "缺少此 Worker 的腳本識別碼。請重新整理 Workers 列表後再試。"
+            "value": "缺少 Worker ID。請重新整理 Workers 列表後再試。"
           }
         }
       }
@@ -20097,31 +20097,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository not found on public GitHub. For private repositories, enter the numeric IDs below or connect in the Cloudflare Dashboard."
+            "value": "Not found on public GitHub. For private repos, enter the IDs below or connect in Cloudflare."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "公開GitHub上でリポジトリが見つかりませんでした。プライベートリポジトリの場合は下の数値IDを入力するか、Cloudflareダッシュボードから接続してください。"
+            "value": "公開GitHubで見つかりません。非公開リポジトリは下のIDを入力するか、Cloudflareで接続してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "공개 GitHub에서 리포지토리를 찾을 수 없습니다. 비공개 리포지토리는 아래에 숫자 ID를 입력하거나 Cloudflare 대시보드에서 연결하세요."
+            "value": "공개 GitHub에서 찾을 수 없습니다. 비공개 리포지토리는 아래에 ID를 입력하거나 Cloudflare에서 연결하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在公开 GitHub 上未找到该仓库。对于私有仓库，请在下方输入数字 ID，或在 Cloudflare 仪表盘中连接。"
+            "value": "在公开 GitHub 上未找到。私有仓库请在下方输入 ID，或在 Cloudflare 中连接。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在公開 GitHub 上找不到該儲存庫。對於私有儲存庫，請在下方輸入數字 ID，或在 Cloudflare 儀表板中連接。"
+            "value": "在公開 GitHub 上找不到。私有儲存庫請在下方輸入 ID，或在 Cloudflare 中連接。"
           }
         }
       }
@@ -20132,31 +20132,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual Repository IDs"
+            "value": "Enter IDs Manually"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "リポジトリIDを手動入力"
+            "value": "IDを手動入力"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "리포지토리 ID 수동 입력"
+            "value": "ID 수동 입력"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "手动输入仓库 ID"
+            "value": "手动输入 ID"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "手動輸入儲存庫 ID"
+            "value": "手動輸入 ID"
           }
         }
       }
@@ -20342,31 +20342,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No build tokens found on this account. Create one in the Cloudflare Dashboard under Workers Builds first."
+            "value": "No build tokens yet. Create one under Workers Builds in Cloudflare first."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアカウントにビルドトークンがありません。先にCloudflareダッシュボードのWorkers Buildsで作成してください。"
+            "value": "ビルドトークンがありません。先にCloudflareのWorkers Buildsで作成してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 계정에 빌드 토큰이 없습니다. 먼저 Cloudflare 대시보드의 Workers Builds에서 생성하세요."
+            "value": "빌드 토큰이 없습니다. 먼저 Cloudflare의 Workers Builds에서 생성하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此账号下没有找到构建令牌。请先在 Cloudflare 仪表盘的 Workers Builds 中创建一个。"
+            "value": "暂无构建令牌。请先在 Cloudflare 的 Workers Builds 中创建。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此帳號下找不到建置權杖。請先在 Cloudflare 儀表板的 Workers Builds 中建立一個。"
+            "value": "尚無建置權杖。請先在 Cloudflare 的 Workers Builds 中建立。"
           }
         }
       }
@@ -20832,31 +20832,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Run Build Now"
+            "value": "Run Build"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今すぐビルドを実行"
+            "value": "ビルドを実行"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지금 빌드 실행"
+            "value": "빌드 실행"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "立即运行构建"
+            "value": "运行构建"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "立即執行建置"
+            "value": "執行建置"
           }
         }
       }
@@ -21077,31 +21077,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic builds for this trigger will stop. Your Worker and GitHub repository will not be deleted."
+            "value": "Stops automatic builds for this trigger. Your Worker and repo won't be deleted."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このトリガーによる自動ビルドは停止されます。WorkerおよびGitHubリポジトリは削除されません。"
+            "value": "このトリガーの自動ビルドを停止します。Workerとリポジトリは削除されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 트리거의 자동 빌드가 중지됩니다. Worker와 GitHub 리포지토리는 삭제되지 않습니다."
+            "value": "이 트리거의 자동 빌드를 중지합니다. Worker와 리포지토리는 삭제되지 않습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此触发器的自动构建将停止。你的 Worker 和 GitHub 仓库不会被删除。"
+            "value": "将停止此触发器的自动构建，不会删除 Worker 和仓库。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此觸發條件的自動建置將停止。你的 Worker 和 GitHub 儲存庫不會被刪除。"
+            "value": "將停止此觸發條件的自動建置，不會刪除 Worker 和儲存庫。"
           }
         }
       }
@@ -21182,31 +21182,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Make sure the Cloudflare Workers & Pages GitHub App is installed on your GitHub account with access to this repository."
+            "value": "Install the Cloudflare Workers & Pages GitHub App with access to this repo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このリポジトリへのアクセス権を持つCloudflare Workers & Pages GitHub AppがGitHubアカウントにインストールされていることを確認してください。"
+            "value": "このリポジトリへの権限を持つCloudflare GitHub Appをインストールしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 리포지토리에 대한 액세스 권한이 있는 Cloudflare Workers & Pages GitHub App이 GitHub 계정에 설치되어 있는지 확인하세요."
+            "value": "이 리포지토리 권한이 있는 Cloudflare GitHub App을 설치하세요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请确保你的 GitHub 账号已安装 Cloudflare Workers & Pages GitHub App，并授予其访问此仓库的权限。"
+            "value": "请安装 Cloudflare GitHub App 并授权访问此仓库。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請確認你的 GitHub 帳號已安裝 Cloudflare Workers & Pages GitHub App，並授予其存取此儲存庫的權限。"
+            "value": "請安裝 Cloudflare GitHub App 並授權存取此儲存庫。"
           }
         }
       }
