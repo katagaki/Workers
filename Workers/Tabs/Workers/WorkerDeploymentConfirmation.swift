@@ -8,6 +8,7 @@ struct WorkerDeploymentConfirmation: View {
     let action: WorkerDeploymentAction
     let onDeployed: () async -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var deploymentMessage = ""
     @State private var isDeploying = false
     @State private var error: String?
 
@@ -21,6 +22,14 @@ struct WorkerDeploymentConfirmation: View {
                     }
                 } footer: {
                     Text(.workersDeploymentConfirmMessage)
+                }
+                Section(.workersDeploymentsMessage) {
+                    TextField(
+                        .workersDeploymentsMessagePlaceholder,
+                        text: $deploymentMessage,
+                        axis: .vertical
+                    )
+                    .lineLimit(1...3)
                 }
                 Section {
                     Button(action.isRollback ? .workersDeploymentRollback : .workersDeploymentRedeploy, role: .destructive) {
@@ -49,7 +58,12 @@ struct WorkerDeploymentConfirmation: View {
         error = nil
         defer { isDeploying = false }
         do {
-            _ = try await client.deployWorkerVersions(accountId: accountId, scriptName: scriptName, versions: action.versions)
+            _ = try await client.deployWorkerVersions(
+                accountId: accountId,
+                scriptName: scriptName,
+                versions: action.versions,
+                message: deploymentMessage
+            )
             DiskCache.shared.remove(for: "worker-deployments-\(accountId)-\(scriptName)")
             await onDeployed()
             dismiss()

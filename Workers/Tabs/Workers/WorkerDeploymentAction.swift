@@ -17,4 +17,10 @@ struct WorkerDeploymentAction: Identifiable {
         versions = [.init(versionId: version.id, percentage: 100)]
         isRollback = false
     }
+
+    init(versionId: String) {
+        id = versionId
+        versions = [.init(versionId: versionId, percentage: 100)]
+        isRollback = false
+    }
 }
