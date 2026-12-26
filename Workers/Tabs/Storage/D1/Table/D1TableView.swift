@@ -12,6 +12,7 @@ struct D1TableView: View {
     @State var hasReachedEnd = false
     @State var isLoadingMore = false
     @State var loadMoreError: String?
+    @State var pageQueue = PageOperationQueue()
 
     static let pageSize = 100
 

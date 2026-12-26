@@ -13,6 +13,7 @@ struct NamespaceDetailView: View {
     @State private var nextCursor: String?
     @State private var isLoadingMore = false
     @State private var loadMoreError: String?
+    @State private var pageQueue = PageOperationQueue()
 
     init(client: CloudflareClient, accountId: String, namespace: DurableObjectNamespace) {
         self.client = client
@@ -94,25 +95,35 @@ struct NamespaceDetailView: View {
     }
 
     private func reload() async {
-        let didRefresh = await firstPage.refresh {
-            try await client.durableObjects(accountId: accountId, namespaceId: namespace.id)
+        await pageQueue.run {
+            let didRefresh = await firstPage.refresh {
+                try await client.durableObjects(accountId: accountId, namespaceId: namespace.id)
+            }
+            guard didRefresh || additionalObjects.isEmpty else { return }
+            additionalObjects = []
+            nextCursor = firstPage.value?.nextCursor
+            if didRefresh {
+                loadMoreError = nil
+            }
         }
-        guard didRefresh || additionalObjects.isEmpty else { return }
-        additionalObjects = []
-        nextCursor = firstPage.value?.nextCursor
     }
 
     private func loadMore() async {
-        guard let cursor = nextCursor else { return }
+        guard !isLoadingMore, nextCursor != nil else { return }
         isLoadingMore = true
-        loadMoreError = nil
         defer { isLoadingMore = false }
-        do {
-            let page = try await client.durableObjects(accountId: accountId, namespaceId: namespace.id, cursor: cursor)
-            additionalObjects += page.objects
-            nextCursor = page.nextCursor
-        } catch {
-            loadMoreError = error.localizedDescription
+        await pageQueue.run {
+            guard let cursor = nextCursor else { return }
+            loadMoreError = nil
+            do {
+                let page = try await client.durableObjects(accountId: accountId, namespaceId: namespace.id, cursor: cursor)
+                additionalObjects += page.objects
+                nextCursor = page.nextCursor
+            } catch is CancellationError {
+            } catch let urlError as URLError where urlError.code == .cancelled {
+            } catch {
+                loadMoreError = error.localizedDescription
+            }
         }
     }
 }

@@ -23,6 +23,9 @@ struct ZoneAnalyticsSummary: View {
         Group {
             AnalyticsSectionStatus(resource: analytics, minHeight: 160)
             if let points = analytics.value {
+                if analytics.error == nil, let error = outcomes.error ?? uniqueVisitors.error {
+                    SavedDataErrorLabel(title: .sharedSomeDataNotUpdated, error: error)
+                }
                 ZoneTrafficContent(points: points, outcomes: outcomes.value, uniqueVisitors: uniqueVisitors.value, range: range)
             }
         }

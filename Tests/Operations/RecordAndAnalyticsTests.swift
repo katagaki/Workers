@@ -13,6 +13,8 @@ extension OperationTests {
         try await testRecords(client: client, fixtures: fixtures, demo: demo)
         try await testAnalytics(client: client, fixtures: fixtures, demo: demo)
         try await testRequestUsage(client: client, fixtures: fixtures)
+        await testPageOperationQueue()
+        try await testKVKeyList()
     }
 
     private static func testRecords(client: CloudflareClient, fixtures: RequestFixtures, demo: CloudflareClient) async throws {
@@ -48,6 +50,19 @@ extension OperationTests {
         precondition(!DNSRecordInput(type: "CAA", name: "@", content: "letsencrypt.org").canSave(replacing: nil))
         precondition(!DNSRecordInput(type: "SRV", name: "@", content: "5 sip.example.com", priority: 1).canSave(replacing: nil))
 
+        let pasted = DNSRecordInput(type: "SRV", name: "_sip._tcp", content: "20 5 5060 sip.example.com", priority: 10)
+        precondition(pasted.contentPriority == 20 && service.contentPriority == nil && authority.contentPriority == nil)
+        fixtures.enqueue(json: #"{"success":true,"result":\#(json)}"#)
+        _ = try await client.createDNSRecord(zoneId: "zone", record: pasted)
+        let pastedBody = try requestBody(fixtures)
+        let pastedData = pastedBody["data"] as! [String: Any]
+        precondition(pastedBody["priority"] as? Int == 20 && pastedData["priority"] as? Int == 20)
+        precondition(pastedData["weight"] as? Int == 5 && pastedData["port"] as? Int == 5060)
+        for malformed in ["abc", "1.5", "-1", "65536"] {
+            let input = DNSRecordInput(type: "SRV", name: "@", content: "\(malformed) 5 5060 sip.example.com", priority: 10)
+            precondition(!input.canSave(replacing: nil), "A malformed priority must not fall back to the field")
+        }
+
         let zone = try await demo.zones(accountId: "8d2c4f1e9a7b4c3d5e6f708192a3b4c5")[0]
         let created = try await demo.createDNSRecord(zoneId: zone.id, record: authority)
         precondition(created.content == authority.content)
@@ -78,12 +93,21 @@ extension OperationTests {
 
     private static func testRequestUsage(client: CloudflareClient, fixtures: RequestFixtures) async throws {
         let unavailable = #"{"data":null,"errors":[{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
+        let allUnavailable = #"{"data":null,"errors":[{"message":"account 'account' does not have access to the path"},{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
+        let unauthorized = #"{"data":null,"errors":[{"message":"not authorized for that account"}]}"#
+        let mixed = #"{"data":null,"errors":[{"message":"not authorized for that account"},{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
         let overloaded = #"{"data":null,"errors":[{"message":"unable to execute query, please try again later"}]}"#
         let pages = #"{"data":{"viewer":{"accounts":[{"pagesFunctionsInvocationsAdaptiveGroups":[{"sum":{"requests":5}}]}]}}}"#
+        precondition(!CloudflareError.graphQL(messages: []).isDatasetUnavailable)
         let cases: [(status: Int, json: String, requests: Int, isMissing: Bool)] = [
             (200, pages, 15, false),
             (200, unavailable, 10, false),
-            (403, "{}", 10, false),
+            (200, allUnavailable, 10, false),
+            (403, unavailable, 10, false),
+            (200, mixed, 10, true),
+            (403, mixed, 10, true),
+            (403, unauthorized, 10, true),
+            (403, "{}", 10, true),
             (200, overloaded, 10, true),
             (429, "{}", 10, true)
         ]
@@ -96,6 +120,138 @@ extension OperationTests {
             let usage = try await client.requestUsage(accountId: "account", since: .now.addingTimeInterval(-3600))
             precondition(usage.requests == testCase.requests && usage.isMissingPagesFunctions == testCase.isMissing)
         }
+    }
+
+    @MainActor
+    private static func testPageOperationQueue() async {
+        let queue = PageOperationQueue()
+        var events: [String] = []
+        var additionalPages: [String] = []
+        var nextCursor: String? = "stale-cursor"
+        var releaseReload: CheckedContinuation<Void, Never>?
+
+        let reloadTask = Task { @MainActor in
+            await queue.run {
+                events.append("reload-start")
+                await withCheckedContinuation { continuation in
+                    releaseReload = continuation
+                }
+                additionalPages = []
+                nextCursor = "fresh-cursor"
+                events.append("reload-end")
+            }
+        }
+        while releaseReload == nil {
+            await Task.yield()
+        }
+
+        var loadMoreQueued = false
+        let loadMoreTask = Task { @MainActor in
+            loadMoreQueued = true
+            await queue.run {
+                events.append("loadMore-start")
+                precondition(nextCursor == "fresh-cursor", "Load More must wait for refresh and use the fresh cursor")
+                additionalPages.append("page-2")
+                nextCursor = "cursor-2"
+                events.append("loadMore-end")
+            }
+        }
+        while !loadMoreQueued {
+            await Task.yield()
+        }
+        precondition(events == ["reload-start"], "Load More must not start while refresh is running")
+
+        releaseReload?.resume()
+        await reloadTask.value
+        await loadMoreTask.value
+        precondition(events == ["reload-start", "reload-end", "loadMore-start", "loadMore-end"])
+        precondition(additionalPages == ["page-2"] && nextCursor == "cursor-2")
+
+        events = []
+        var reloadedPageCount = -1
+        var releaseLoadMore: CheckedContinuation<Void, Never>?
+        let secondLoadMore = Task { @MainActor in
+            await queue.run {
+                events.append("loadMore-start")
+                await withCheckedContinuation { continuation in
+                    releaseLoadMore = continuation
+                }
+                additionalPages.append("page-3")
+                nextCursor = "cursor-3"
+                events.append("loadMore-end")
+            }
+        }
+        while releaseLoadMore == nil {
+            await Task.yield()
+        }
+
+        var reloadQueued = false
+        let secondReload = Task { @MainActor in
+            reloadQueued = true
+            await queue.run {
+                events.append("reload-start")
+                reloadedPageCount = additionalPages.count
+                events.append("reload-end")
+            }
+        }
+        while !reloadQueued {
+            await Task.yield()
+        }
+        precondition(events == ["loadMore-start"], "Refresh must wait for an active Load More")
+
+        releaseLoadMore?.resume()
+        await secondLoadMore.value
+        await secondReload.value
+        precondition(events == ["loadMore-start", "loadMore-end", "reload-start", "reload-end"])
+        precondition(reloadedPageCount == 2, "Refresh must include the page added by the preceding Load More")
+
+        events = []
+        var releaseFirst: CheckedContinuation<Void, Never>?
+        let firstTask = Task { @MainActor in
+            await queue.run {
+                events.append("first-start")
+                await withCheckedContinuation { continuation in
+                    releaseFirst = continuation
+                }
+                events.append("first-end")
+            }
+        }
+        while releaseFirst == nil {
+            await Task.yield()
+        }
+
+        var middleQueued = false
+        let cancelledMiddleTask = Task { @MainActor in
+            middleQueued = true
+            await queue.run {
+                events.append("middle-should-not-run")
+            }
+        }
+        while !middleQueued {
+            await Task.yield()
+        }
+
+        var thirdQueued = false
+        let thirdTask = Task { @MainActor in
+            thirdQueued = true
+            await queue.run {
+                events.append("third-start")
+                events.append("third-end")
+            }
+        }
+        while !thirdQueued {
+            await Task.yield()
+        }
+
+        cancelledMiddleTask.cancel()
+        await Task.yield()
+        precondition(events == ["first-start"], "Cancelling a queued operation must not let a later one overlap")
+
+        releaseFirst?.resume()
+        await firstTask.value
+        await cancelledMiddleTask.value
+        await thirdTask.value
+        precondition(events == ["first-start", "first-end", "third-start", "third-end"])
     }
 
     private static func requestBody(_ fixtures: RequestFixtures) throws -> [String: Any] {
