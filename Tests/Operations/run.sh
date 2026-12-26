@@ -7,6 +7,7 @@ cd "$projectDirectory"
 xcrun swiftc -swift-version 6 -module-cache-path "$testDirectory/cache" \
     CloudflareKit/Core/*.swift CloudflareKit/Models/*.swift CloudflareKit/Client/*.swift \
     CloudflareKit/Analytics/*.swift CloudflareKit/Demo/*.swift CloudflareKit/Tail/*.swift \
+    Workers/Tabs/Storage/PageOperationQueue.swift \
     "$derivedDataDirectory/Build/Intermediates.noindex/Workers.build/Debug-iphonesimulator/CloudflareKit.build/DerivedSources/GeneratedStringSymbols_Localizable.swift" \
     Tests/Shared/RequestFixtures.swift \
     Tests/Operations/RecordAndAnalyticsTests.swift \

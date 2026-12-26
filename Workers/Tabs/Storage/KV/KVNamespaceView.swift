@@ -15,6 +15,7 @@ struct KVNamespaceView: View {
     @State private var activePrefix = ""
     @State private var isLoadingMore = false
     @State private var loadError: String?
+    @State private var pageQueue = PageOperationQueue()
 
     init(client: CloudflareClient, accountId: String, namespaceId: String, title: String) {
         self.client = client
@@ -76,19 +77,30 @@ struct KVNamespaceView: View {
     }
 
     private func reload() async {
-        if activePrefix.isEmpty {
-            let didRefresh = await firstPage.refresh {
-                try await client.kvKeys(accountId: accountId, namespaceId: namespaceId)
+        await pageQueue.run {
+            if activePrefix.isEmpty {
+                let didRefresh = await firstPage.refresh {
+                    try await client.kvKeys(accountId: accountId, namespaceId: namespaceId)
+                }
+                guard didRefresh || additionalKeys.isEmpty else { return }
+                additionalKeys = []
+                nextCursor = firstPage.value?.nextCursor
+                if didRefresh {
+                    loadError = nil
+                }
+            } else {
+                await performSearch(prefix: activePrefix)
             }
-            guard didRefresh || additionalKeys.isEmpty else { return }
-            additionalKeys = []
-            nextCursor = firstPage.value?.nextCursor
-        } else {
-            await search(prefix: activePrefix)
         }
     }
 
     private func search(prefix: String) async {
+        await pageQueue.run {
+            await performSearch(prefix: prefix)
+        }
+    }
+
+    private func performSearch(prefix: String) async {
         activePrefix = prefix
         additionalKeys = []
         loadError = nil
@@ -101,6 +113,8 @@ struct KVNamespaceView: View {
             let page = try await client.kvKeys(accountId: accountId, namespaceId: namespaceId, prefix: prefix)
             prefixPage = page
             nextCursor = page.nextCursor
+        } catch is CancellationError {
+        } catch let urlError as URLError where urlError.code == .cancelled {
         } catch {
             prefixPage = KVKeyPage(keys: [], nextCursor: nil)
             nextCursor = nil
@@ -109,21 +123,26 @@ struct KVNamespaceView: View {
     }
 
     private func loadMore() async {
-        guard let cursor = nextCursor else { return }
+        guard !isLoadingMore, nextCursor != nil else { return }
         isLoadingMore = true
-        loadError = nil
         defer { isLoadingMore = false }
-        do {
-            let page = try await client.kvKeys(
-                accountId: accountId,
-                namespaceId: namespaceId,
-                prefix: activePrefix,
-                cursor: cursor
-            )
-            additionalKeys += page.keys
-            nextCursor = page.nextCursor
-        } catch {
-            loadError = error.localizedDescription
+        await pageQueue.run {
+            guard let cursor = nextCursor else { return }
+            loadError = nil
+            do {
+                let page = try await client.kvKeys(
+                    accountId: accountId,
+                    namespaceId: namespaceId,
+                    prefix: activePrefix,
+                    cursor: cursor
+                )
+                additionalKeys += page.keys
+                nextCursor = page.nextCursor
+            } catch is CancellationError {
+            } catch let urlError as URLError where urlError.code == .cancelled {
+            } catch {
+                loadError = error.localizedDescription
+            }
         }
     }
 }

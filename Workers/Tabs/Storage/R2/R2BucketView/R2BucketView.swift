@@ -14,6 +14,7 @@ struct R2BucketView: View {
     @State var nextCursor: String?
     @State var isLoadingMore = false
     @State var loadMoreError: String?
+    @State var pageQueue = PageOperationQueue()
 
     @State var runner = R2OperationRunner()
     @State var editMode = EditMode.inactive
@@ -89,40 +90,48 @@ struct R2BucketView: View {
 
     // Reloads as many pages as were loaded, and replaces the list only when every page succeeds.
     func reload() async {
-        let pageCount = additionalPages.count
-        var pages: [R2ObjectPage] = []
-        var cursor: String?
-        let didRefresh = await firstPage.refresh {
-            let first = try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix)
-            cursor = first.nextCursor
-            while pages.count < pageCount, let pageCursor = cursor {
-                let page = try await client.r2Objects(
-                    accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: pageCursor
-                )
-                pages.append(page)
-                cursor = page.nextCursor
+        await pageQueue.run {
+            let pageCount = additionalPages.count
+            var pages: [R2ObjectPage] = []
+            var cursor: String?
+            let didRefresh = await firstPage.refresh {
+                let first = try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix)
+                cursor = first.nextCursor
+                while pages.count < pageCount, let pageCursor = cursor {
+                    let page = try await client.r2Objects(
+                        accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: pageCursor
+                    )
+                    pages.append(page)
+                    cursor = page.nextCursor
+                }
+                return first
             }
-            return first
-        }
-        if didRefresh {
-            additionalPages = pages
-            nextCursor = cursor
-        } else if additionalPages.isEmpty {
-            nextCursor = firstPage.value?.nextCursor
+            if didRefresh {
+                additionalPages = pages
+                nextCursor = cursor
+                loadMoreError = nil
+            } else if additionalPages.isEmpty {
+                nextCursor = firstPage.value?.nextCursor
+            }
         }
     }
 
     func loadMore() async {
-        guard let cursor = nextCursor else { return }
+        guard !isLoadingMore, nextCursor != nil else { return }
         isLoadingMore = true
-        loadMoreError = nil
         defer { isLoadingMore = false }
-        do {
-            let page = try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: cursor)
-            additionalPages.append(page)
-            nextCursor = page.nextCursor
-        } catch {
-            loadMoreError = error.localizedDescription
+        await pageQueue.run {
+            guard let cursor = nextCursor else { return }
+            loadMoreError = nil
+            do {
+                let page = try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: cursor)
+                additionalPages.append(page)
+                nextCursor = page.nextCursor
+            } catch is CancellationError {
+            } catch let urlError as URLError where urlError.code == .cancelled {
+            } catch {
+                loadMoreError = error.localizedDescription
+            }
         }
     }
 }
