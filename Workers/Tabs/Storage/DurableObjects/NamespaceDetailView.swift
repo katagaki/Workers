@@ -92,14 +92,23 @@ struct NamespaceDetailView: View {
         }
         .navigationTitle(namespace.displayName)
         .navigationBarTitleDisplayMode(.inline)
-        .task { await reload() }
-        .refreshable { await reload() }
+        // Going back to this list runs the task again, which must not drop the pages already loaded.
+        .task {
+            if additionalObjects.isEmpty {
+                await reload()
+            }
+        }
+        .refreshable {
+            refreshCount += 1
+            await reload()
+        }
     }
 
     private func reload() async {
-        await firstPage.refresh {
+        let didRefresh = await firstPage.refresh {
             try await client.durableObjects(accountId: accountId, namespaceId: namespace.id)
         }
+        guard didRefresh || additionalObjects.isEmpty else { return }
         additionalObjects = []
         nextCursor = firstPage.value?.nextCursor
     }

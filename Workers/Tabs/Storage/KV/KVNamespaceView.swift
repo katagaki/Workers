@@ -66,15 +66,21 @@ struct KVNamespaceView: View {
                 ContentUnavailableView.search(text: activePrefix)
             }
         }
-        .task { await reload() }
+        // Going back to this list runs the task again, which must not drop the pages already loaded.
+        .task {
+            if additionalKeys.isEmpty {
+                await reload()
+            }
+        }
         .refreshable { await reload() }
     }
 
     private func reload() async {
         if activePrefix.isEmpty {
-            await firstPage.refresh {
+            let didRefresh = await firstPage.refresh {
                 try await client.kvKeys(accountId: accountId, namespaceId: namespaceId)
             }
+            guard didRefresh || additionalKeys.isEmpty else { return }
             additionalKeys = []
             nextCursor = firstPage.value?.nextCursor
         } else {
