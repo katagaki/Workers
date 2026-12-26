@@ -42,6 +42,9 @@ struct DomainsAnalyticsSection: View {
                 AnalyticsSectionStatus(resource: zones)
             } else {
                 AnalyticsSectionStatus(resource: analytics)
+                if analytics.value != nil, analytics.error == nil, let error = zones.error {
+                    SavedDataErrorLabel(title: .sharedSomeDataNotUpdated, error: error)
+                }
             }
             if zones.value != nil, analytics.value != nil {
                 let requests = points.reduce(0) { $0 + $1.requests }
