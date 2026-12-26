@@ -14,6 +14,7 @@ extension OperationTests {
         try await testAnalytics(client: client, fixtures: fixtures, demo: demo)
         try await testRequestUsage(client: client, fixtures: fixtures)
         await testPageOperationQueue()
+        try await testKVKeyList()
     }
 
     private static func testRecords(client: CloudflareClient, fixtures: RequestFixtures, demo: CloudflareClient) async throws {
