@@ -6,13 +6,7 @@ struct ZoneTrafficData: Decodable {
             let requests: Int
             let cachedRequests: Int
             let bytes: Int
-            let cachedBytes: Int
             let threats: Int
-            let pageViews: Int
-        }
-
-        struct Unique: Decodable {
-            let uniques: Int
         }
 
         struct Dimensions: Decodable {
@@ -21,7 +15,6 @@ struct ZoneTrafficData: Decodable {
         }
 
         let sum: Sum
-        let uniq: Unique
         let dimensions: Dimensions
     }
 

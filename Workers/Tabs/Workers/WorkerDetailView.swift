@@ -9,6 +9,7 @@ struct WorkerDetailView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var range: AnalyticsRange = .day
+    @State private var refreshCount = 0
     @State private var settings: CachedResource<WorkerSettings>
     @State private var subdomainStatus: CachedResource<WorkerSubdomainStatus>
     @State private var accountSubdomain: CachedResource<WorkersSubdomain>
@@ -36,7 +37,7 @@ struct WorkerDetailView: View {
             Section {
                 AnalyticsRangePicker(range: $range)
                     .listRowSeparator(.hidden)
-                WorkerAnalyticsSummary(client: client, accountId: accountId, scriptName: script.name, range: range)
+                WorkerAnalyticsSummary(client: client, accountId: accountId, scriptName: script.name, range: range, refreshCount: refreshCount)
                     .id(range)
             }
 
@@ -140,17 +141,20 @@ struct WorkerDetailView: View {
             Text(deleteError ?? "")
         }
         .task { await reload() }
-        .refreshable { await reload() }
+        .refreshable {
+            refreshCount += 1
+            await reload()
+        }
     }
 
     private func reload() async {
-        async let settingsLoad: Void = settings.refresh {
+        async let settingsLoad = settings.refresh {
             try await client.workerSettings(accountId: accountId, scriptName: script.name)
         }
-        async let statusLoad: Void = subdomainStatus.refresh {
+        async let statusLoad = subdomainStatus.refresh {
             try await client.workerSubdomainStatus(accountId: accountId, scriptName: script.name)
         }
-        async let subdomainLoad: Void = accountSubdomain.refresh {
+        async let subdomainLoad = accountSubdomain.refresh {
             try await client.workersSubdomain(accountId: accountId)
         }
         _ = await (settingsLoad, statusLoad, subdomainLoad)

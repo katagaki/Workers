@@ -4,13 +4,13 @@ import SwiftUI
 struct ZoneTrafficContent: View {
     let points: [ZoneAnalyticsPoint]
     let outcomes: [ZoneOutcomePoint]?
+    let uniqueVisitors: Int?
     let range: AnalyticsRange
 
     private var requests: Int { points.reduce(0) { $0 + $1.requests } }
     private var cachedRequests: Int { points.reduce(0) { $0 + $1.cachedRequests } }
     private var bytes: Int { points.reduce(0) { $0 + $1.bytes } }
     private var threats: Int { points.reduce(0) { $0 + $1.threats } }
-    private var uniqueVisitors: Int { points.reduce(0) { $0 + $1.uniqueVisitors } }
 
     private var bytesByDate: [Date: Int] {
         points.reduce(into: [:]) { result, point in
@@ -27,7 +27,7 @@ struct ZoneTrafficContent: View {
     var body: some View {
         StatGrid(stats: [
             Stat(title: .statsRequests, value: requests.compactFormatted),
-            Stat(title: .statsUniqueVisitors, value: uniqueVisitors.compactFormatted),
+            Stat(title: .statsUniqueVisitors, value: uniqueVisitors?.compactFormatted ?? "-"),
             Stat(title: .statsBandwidth, value: bytes.byteFormatted),
             Stat(
                 title: .statsCached,
@@ -55,6 +55,7 @@ struct ZoneTrafficContent: View {
             }
             .sorted { $0.date < $1.date },
             range: range,
+            bucket: range.zoneTrafficBucket,
             style: .line,
             tint: .blue,
             valueFormatter: { Int($0).byteFormatted }

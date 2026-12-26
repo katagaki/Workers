@@ -32,6 +32,9 @@ public final class CloudflareClient: Sendable {
         )
         if !query.isEmpty {
             components?.queryItems = query
+            // URLComponents leaves "+" as is, and servers read it as a space.
+            let encodedQuery = components?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+            components?.percentEncodedQuery = encodedQuery
         }
         guard let url = components?.url else { throw CloudflareError.invalidResponse }
         var request = URLRequest(url: url)
@@ -49,8 +52,7 @@ public final class CloudflareClient: Sendable {
         _ method: HTTPMethod = .get,
         path: String,
         query: [URLQueryItem] = [],
-        body: Data? = nil,
-        as resultType: Result.Type = Result.self
+        body: Data? = nil
     ) async throws -> APIEnvelope<Result> {
         let request = try makeRequest(method, path: path, query: query, body: body)
         let (data, response) = try await session.data(for: request)

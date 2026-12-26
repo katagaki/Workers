@@ -36,9 +36,6 @@ final class DemoBuilds: @unchecked Sendable {
                 ]
                 connections[connectionId] = connection
                 return DemoRouter.envelope(connection)
-            case ("DELETE", let path) where path.count == 4 && path[0] == "builds" && path[1] == "repos" && path[2] == "connections":
-                connections.removeValue(forKey: path[3])
-                return DemoRouter.envelope(NSNull())
             case ("POST", ["builds", "triggers"]):
                 let scriptTag = body?["external_script_id"] as? String ?? ""
                 let connectionId = body?["repo_connection_uuid"] as? String ?? ""

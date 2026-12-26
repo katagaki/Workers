@@ -27,14 +27,14 @@ final class CloudflareSession {
     init() {
         SharedAccountStore.prepare()
         Self.migrateLegacyToken()
-        savedTokens = Self.storedTokens()
+        savedTokens = SharedAccountStore.tokens
         selectedTokenId = Self.storedSelectedToken()?.id
         accountLists = Dictionary(uniqueKeysWithValues: savedTokens.map { ($0.id, Self.accountList(for: $0.id)) })
         for token in savedTokens {
             if let accounts = accountLists[token.id]?.value { SharedAccountStore.storeAccountIDs(accounts.map(\.id), for: token.id) }
         }
         client = Self.storedClient()
-        selectedAccountId = Self.storedSelectedAccountId()
+        selectedAccountId = SharedAccountStore.defaults.string(forKey: Self.selectedAccountKey)
     }
 
     nonisolated static func storedClient() -> CloudflareClient? {
@@ -50,23 +50,14 @@ final class CloudflareSession {
         return nil
     }
 
-    nonisolated static func storedSelectedAccountId() -> String? {
-        SharedAccountStore.defaults.string(forKey: selectedAccountKey)
-    }
-
-    nonisolated private static func storedTokens() -> [SavedToken] {
-        guard let data = SharedAccountStore.defaults.data(forKey: savedTokensKey) else { return [] }
-        return (try? JSONDecoder().decode([SavedToken].self, from: data)) ?? []
-    }
-
     nonisolated private static func storedSelectedToken() -> SavedToken? {
-        let tokens = storedTokens()
+        let tokens = SharedAccountStore.tokens
         let selectedId = SharedAccountStore.defaults.string(forKey: selectedTokenKey).flatMap(UUID.init(uuidString:))
         return tokens.first { $0.id == selectedId } ?? tokens.first
     }
 
     private static func migrateLegacyToken() {
-        guard storedTokens().isEmpty, let token = KeychainStore.read(legacyTokenKey) else { return }
+        guard SharedAccountStore.tokens.isEmpty, let token = KeychainStore.read(legacyTokenKey) else { return }
         let savedToken = SavedToken(id: UUID(), name: String(localized: .accountsDefaultName))
         guard KeychainStore.save(token, for: savedToken.keychainKey) else { return }
         if let data = try? JSONEncoder().encode([savedToken]) {

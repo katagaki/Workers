@@ -1,54 +1,5 @@
 import Foundation
 
-final class RequestFixtures: @unchecked Sendable {
-    static let shared = RequestFixtures()
-    private let lock = NSLock()
-    private var responses: [(Int, Data)] = []
-    private var requests: [URLRequest] = []
-
-    func enqueue(status: Int = 200, json: String) {
-        lock.withLock { responses.append((status, Data(json.utf8))) }
-    }
-
-    func receive(_ request: URLRequest) -> (Int, Data) {
-        lock.withLock {
-            var captured = request
-            if captured.httpBody == nil, let stream = captured.httpBodyStream {
-                stream.open()
-                defer { stream.close() }
-                var data = Data()
-                var buffer = [UInt8](repeating: 0, count: 4096)
-                while stream.hasBytesAvailable {
-                    let count = stream.read(&buffer, maxLength: buffer.count)
-                    if count <= 0 { break }
-                    data.append(buffer, count: count)
-                }
-                captured.httpBody = data
-            }
-            requests.append(captured)
-            precondition(!responses.isEmpty, "Unexpected request")
-            return responses.removeFirst()
-        }
-    }
-
-    var lastRequest: URLRequest { lock.withLock { requests.last! } }
-    var allRequests: [URLRequest] { lock.withLock { requests } }
-    var pendingResponseCount: Int { lock.withLock { responses.count } }
-}
-
-final class FixtureProtocol: URLProtocol {
-    override class func canInit(with request: URLRequest) -> Bool { true }
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-    override func stopLoading() {}
-    override func startLoading() {
-        let (status, data) = RequestFixtures.shared.receive(request)
-        let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
-        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: data)
-        client?.urlProtocolDidFinishLoading(self)
-    }
-}
-
 @main
 struct OperationTests {
     static func main() async throws {
@@ -132,6 +83,7 @@ struct OperationTests {
         try await testR2Requests(client: client, fixtures: fixtures)
         try await testR2Demo(demo: demo)
         try await testBuildsAndDeployments(client: client, fixtures: fixtures, demo: demo)
+        try await testRecordsAndAnalytics(client: client, fixtures: fixtures, demo: demo)
         print("Operation request tests passed")
     }
 

@@ -11,7 +11,6 @@ final class AppStoreScreenshots: XCTestCase {
         case tab([String: String])
         case tap(String)
         case tapLocalized([String: String])
-        /// Opens the iPad sidebar and picks an item in it.
         case sidebar(String)
     }
 
@@ -35,7 +34,6 @@ final class AppStoreScreenshots: XCTestCase {
         Shot(name: "06-analytics", steps: [analyticsTab]),
     ]
 
-    /// On iPad the workers, storage, and domains live in the sidebar.
     private static let iPadShots = [
         Shot(name: "01-workers", steps: [.sidebar("schale-gateway"), .tap("ToggleSideBar")]),
         Shot(name: "02-worker", steps: [.sidebar("schale-gateway")]),

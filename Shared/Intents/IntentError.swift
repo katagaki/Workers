@@ -2,7 +2,6 @@ import Foundation
 
 nonisolated enum IntentError: Error, CustomLocalizedStringResourceConvertible {
     case notSignedIn
-    case noAccount
     case workerNotFound
     case zoneNotFound
     case noPreviousDeployment
@@ -11,7 +10,6 @@ nonisolated enum IntentError: Error, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .notSignedIn: .intentsErrorNotSignedIn
-        case .noAccount: .accountNoAccountMessage
         case .workerNotFound: .intentsErrorWorkerNotFound
         case .zoneNotFound: .intentsErrorZoneNotFound
         case .noPreviousDeployment: .intentsErrorNoPreviousDeployment

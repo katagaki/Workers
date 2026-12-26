@@ -7,6 +7,7 @@ struct NamespaceDetailView: View {
     let namespace: DurableObjectNamespace
 
     @State private var range: AnalyticsRange = .day
+    @State private var refreshCount = 0
     @State private var firstPage: CachedResource<DurableObjectPage>
     @State private var additionalObjects: [DurableObjectInstance] = []
     @State private var nextCursor: String?
@@ -29,7 +30,7 @@ struct NamespaceDetailView: View {
             Section {
                 AnalyticsRangePicker(range: $range)
                     .listRowSeparator(.hidden)
-                NamespaceAnalyticsSummary(client: client, accountId: accountId, namespaceId: namespace.id, range: range)
+                NamespaceAnalyticsSummary(client: client, accountId: accountId, namespaceId: namespace.id, range: range, refreshCount: refreshCount)
                     .id(range)
             } header: {
                 Text(.tabsAnalytics)
@@ -66,18 +67,7 @@ struct NamespaceDetailView: View {
                     DurableObjectRow(object: object)
                 }
                 if nextCursor != nil {
-                    Button {
-                        Task { await loadMore() }
-                    } label: {
-                        HStack {
-                            Text(.durableObjectsObjectsLoadMore)
-                            Spacer()
-                            if isLoadingMore {
-                                ProgressView()
-                            }
-                        }
-                    }
-                    .disabled(isLoadingMore)
+                    LoadMoreButton(isLoading: isLoadingMore) { await loadMore() }
                 }
             } header: {
                 Text(.durableObjectsObjectsHeader)
@@ -91,14 +81,23 @@ struct NamespaceDetailView: View {
         }
         .navigationTitle(namespace.displayName)
         .navigationBarTitleDisplayMode(.inline)
-        .task { await reload() }
-        .refreshable { await reload() }
+        // Going back to this list runs the task again, which must not drop the pages already loaded.
+        .task {
+            if additionalObjects.isEmpty {
+                await reload()
+            }
+        }
+        .refreshable {
+            refreshCount += 1
+            await reload()
+        }
     }
 
     private func reload() async {
-        await firstPage.refresh {
+        let didRefresh = await firstPage.refresh {
             try await client.durableObjects(accountId: accountId, namespaceId: namespace.id)
         }
+        guard didRefresh || additionalObjects.isEmpty else { return }
         additionalObjects = []
         nextCursor = firstPage.value?.nextCursor
     }

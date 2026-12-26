@@ -29,8 +29,7 @@ struct DNSRecordEditorView: View {
     }
 
     private var isEditing: Bool {
-        if case .edit = mode { return true }
-        return false
+        originalRecord != nil
     }
 
     private var usesPriority: Bool {
@@ -44,7 +43,27 @@ struct DNSRecordEditorView: View {
     private var canSave: Bool {
         !input.name.trimmingCharacters(in: .whitespaces).isEmpty
             && !input.content.trimmingCharacters(in: .whitespaces).isEmpty
+            && payload.canSave(replacing: originalRecord)
             && !isSaving
+    }
+
+    private var originalRecord: DNSRecord? {
+        if case .edit(let record) = mode { return record }
+        return nil
+    }
+
+    private var payload: DNSRecordInput {
+        var payload = input
+        payload.name = payload.name.trimmingCharacters(in: .whitespaces)
+        payload.content = payload.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !isProxiable {
+            payload.proxied = nil
+        }
+        if isProxiable && payload.proxied == true {
+            payload.ttl = 1
+        }
+        payload.priority = usesPriority ? Int(priorityText) : nil
+        return payload
     }
 
     var body: some View {
@@ -60,7 +79,7 @@ struct DNSRecordEditorView: View {
                     TextField(.dnsEditorName, text: $input.name, prompt: Text(.dnsEditorNamePrompt))
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
-                    TextField(contentLabel, text: $input.content, axis: .vertical)
+                    TextField(contentLabel, text: $input.content, prompt: contentPrompt.map { Text($0) }, axis: .vertical)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .keyboardType(input.type == "A" || input.type == "AAAA" ? .numbersAndPunctuation : .default)
@@ -157,27 +176,25 @@ struct DNSRecordEditorView: View {
         }
     }
 
+    private var contentPrompt: LocalizedStringResource? {
+        switch input.type {
+        case "SRV": .dnsEditorContentSrvPrompt
+        case "CAA": .dnsEditorContentCaaPrompt
+        default: nil
+        }
+    }
+
     private func save() async {
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
-        var payload = input
-        payload.name = payload.name.trimmingCharacters(in: .whitespaces)
-        payload.content = payload.content.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !isProxiable {
-            payload.proxied = nil
-        }
-        if isProxiable && payload.proxied == true {
-            payload.ttl = 1
-        }
-        payload.priority = usesPriority ? Int(priorityText) : nil
         do {
             let saved: DNSRecord
             switch mode {
             case .create:
                 saved = try await client.createDNSRecord(zoneId: zone.id, record: payload)
             case .edit(let record):
-                saved = try await client.updateDNSRecord(zoneId: zone.id, recordId: record.id, record: payload)
+                saved = try await client.updateDNSRecord(zoneId: zone.id, original: record, record: payload)
             }
             onSave(saved)
             dismiss()

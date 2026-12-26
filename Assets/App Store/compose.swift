@@ -101,33 +101,24 @@ let screenshots = [
 
 // MARK: - Text
 
-/// San Francisco, which falls back to Hiragino Sans for Japanese.
-func systemFont(ofSize size: CGFloat, weight: NSFont.Weight) -> NSFont {
-    NSFont.systemFont(ofSize: size, weight: weight)
-}
-
 /// One line of text at the largest size up to `size` that fits `maxWidth`.
 struct Line {
     let text: String
     let attributes: [NSAttributedString.Key: Any]
-    let font: NSFont
     let size: NSSize
 
     init(_ text: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, maxWidth: CGFloat) {
         var fontSize = size
-        var font = systemFont(ofSize: fontSize, weight: weight)
         var attributes: [NSAttributedString.Key: Any] = [:]
         var lineSize = NSSize.zero
         while fontSize > 10 {
-            font = systemFont(ofSize: fontSize, weight: weight)
-            attributes = [.font: font, .foregroundColor: color]
+            attributes = [.font: NSFont.systemFont(ofSize: fontSize, weight: weight), .foregroundColor: color]
             lineSize = (text as NSString).size(withAttributes: attributes)
             if lineSize.width <= maxWidth { break }
             fontSize -= 2
         }
         self.text = text
         self.attributes = attributes
-        self.font = font
         self.size = lineSize
         (inkTop, inkBottom) = Line.inkInsets(of: text, attributes: attributes, size: lineSize)
     }
@@ -180,7 +171,6 @@ func cgImage(of image: NSImage) -> CGImage {
     image.cgImage(forProposedRect: nil, context: nil, hints: nil)!
 }
 
-/// Draws `raw` aspect-filled into `rect`.
 func drawFilled(_ raw: CGImage, in rect: CGRect, context: CGContext) {
     let rawSize = CGSize(width: raw.width, height: raw.height)
     let scale = max(rect.width / rawSize.width, rect.height / rawSize.height)
@@ -205,7 +195,6 @@ let displayOrigin = NSPoint(
     y: (hardwarePixel.height - displayPixel.height) / 2
 )
 
-/// The raw capture clipped by the display mask, on a hardware-sized canvas.
 func maskedScreen(raw: NSImage) -> NSImage {
     let image = NSImage(size: hardwarePixel)
     image.lockFocus()
@@ -241,7 +230,6 @@ func setDeviceShadow() {
     shadow.set()
 }
 
-/// A plain iPad Pro in black, drawn rather than imaged, with the capture on its screen.
 func drawiPad(raw: NSImage, in rect: NSRect) {
     let context = NSGraphicsContext.current!.cgContext
     let bezel = rect.width * iPadBezel
@@ -304,7 +292,6 @@ func compose(_ shot: Screenshot, language: String, device: Device) -> Bool {
     let deviceTop: CGFloat
     switch device {
     case .iPhone:
-        // The device fills what is left below a band that holds the text.
         let textPadding = 88 * scale
         let deviceBottomMargin = 88 * scale
         deviceTop = canvasSize.height - inkHeight - 2 * textPadding

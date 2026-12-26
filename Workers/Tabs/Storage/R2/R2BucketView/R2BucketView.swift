@@ -10,7 +10,7 @@ struct R2BucketView: View {
     @Environment(R2UploadCenter.self) var uploads
 
     @State var firstPage: CachedResource<R2ObjectPage>
-    @State var additionalObjects: [R2Object] = []
+    @State var additionalPages: [R2ObjectPage] = []
     @State var nextCursor: String?
     @State var isLoadingMore = false
     @State var loadMoreError: String?
@@ -39,12 +39,13 @@ struct R2BucketView: View {
     }
 
     var folders: [String] {
-        firstPage.value?.folders ?? []
+        let firstFolders = firstPage.value?.folders ?? []
+        return firstFolders + additionalPages.flatMap(\.folders).filter { !firstFolders.contains($0) }
     }
 
     // Folders created in the dashboard are zero byte objects whose key is the folder prefix.
     var objects: [R2Object] {
-        ((firstPage.value?.objects ?? []) + additionalObjects).filter { $0.key != prefix }
+        ((firstPage.value?.objects ?? []) + additionalPages.flatMap(\.objects)).filter { $0.key != prefix }
     }
 
     var body: some View {
@@ -56,7 +57,7 @@ struct R2BucketView: View {
             if !folders.isEmpty {
                 foldersSection
             }
-            if !objects.isEmpty {
+            if !objects.isEmpty || nextCursor != nil {
                 objectsSection
             }
         }
@@ -87,11 +88,26 @@ struct R2BucketView: View {
     }
 
     func reload() async {
-        await firstPage.refresh {
+        let didRefresh = await firstPage.refresh {
             try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix)
         }
-        additionalObjects = []
-        nextCursor = firstPage.value?.nextCursor
+        guard didRefresh || additionalPages.isEmpty else { return }
+        // Reload as many pages as were loaded, so going back or editing doesn't shorten the list.
+        let pageCount = additionalPages.count
+        var pages: [R2ObjectPage] = []
+        var cursor = firstPage.value?.nextCursor
+        while pages.count < pageCount, let pageCursor = cursor {
+            guard let page = try? await client.r2Objects(
+                accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: pageCursor
+            ) else {
+                if Task.isCancelled { return }
+                break
+            }
+            pages.append(page)
+            cursor = page.nextCursor
+        }
+        additionalPages = pages
+        nextCursor = cursor
     }
 
     func loadMore() async {
@@ -101,7 +117,7 @@ struct R2BucketView: View {
         defer { isLoadingMore = false }
         do {
             let page = try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: cursor)
-            additionalObjects += page.objects
+            additionalPages.append(page)
             nextCursor = page.nextCursor
         } catch {
             loadMoreError = error.localizedDescription

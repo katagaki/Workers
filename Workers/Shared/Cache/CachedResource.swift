@@ -6,7 +6,6 @@ final class CachedResource<Value: Codable> {
     private(set) var value: Value?
     private(set) var isLoading = false
     private(set) var error: Error?
-    private(set) var lastUpdated: Date?
 
     let key: String
 
@@ -14,30 +13,27 @@ final class CachedResource<Value: Codable> {
         self.key = key
         if let entry = DiskCache.shared.value(for: key, as: Value.self) {
             value = entry.value
-            lastUpdated = entry.savedAt
         }
     }
 
-    var hasLoadedOnce: Bool {
-        value != nil
-    }
-
-    func refresh(_ fetch: () async throws -> Value) async {
-        guard !isLoading else { return }
+    @discardableResult
+    func refresh(_ fetch: () async throws -> Value) async -> Bool {
+        guard !isLoading else { return false }
         isLoading = true
         defer { isLoading = false }
         do {
             let fetched = try await fetch()
             value = fetched
-            lastUpdated = .now
             error = nil
             DiskCache.shared.store(fetched, for: key)
+            return true
         } catch is CancellationError {
-            return
+            return false
         } catch let urlError as URLError where urlError.code == .cancelled {
-            return
+            return false
         } catch {
             self.error = error
+            return false
         }
     }
 

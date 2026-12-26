@@ -10,7 +10,6 @@ public struct D1QueryResult: Codable, Hashable, Sendable {
         public let duration: Double?
         public let rowsRead: Int?
         public let rowsWritten: Int?
-        public let changes: Int?
     }
 
     public let results: Rows?

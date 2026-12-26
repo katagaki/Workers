@@ -9,9 +9,6 @@ public struct WorkerScript: Codable, Hashable, Identifiable, Sendable {
     public let handlers: [String]?
     public let compatibilityDate: String?
     public let compatibilityFlags: [String]?
-    public let lastDeployedFrom: String?
-    public let hasModules: Bool?
-    public let logpush: Bool?
 
     public var name: String { id }
 }

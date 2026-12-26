@@ -80,6 +80,11 @@ enum DemoResources {
         object["created_on"] = DemoData.iso(.now)
         object["modified_on"] = DemoData.iso(.now)
         if object["ttl"] == nil { object["ttl"] = 1 }
+        if let data = body["data"] as? [String: Any] {
+            object["content"] = body["type"] as? String == "CAA"
+                ? "\(data["flags"] ?? 0) \(data["tag"] ?? "") \"\(data["value"] ?? "")\""
+                : "\(data["weight"] ?? 0) \(data["port"] ?? 0) \(data["target"] ?? "")"
+        }
         return object
     }
 

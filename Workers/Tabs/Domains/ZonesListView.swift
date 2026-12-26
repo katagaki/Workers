@@ -34,7 +34,7 @@ struct ZonesListView: View {
                 emptyDescription: .domainsEmptyMessage
             )
             .navigationDestination(for: Zone.self) { zone in
-                ZoneDetailView(client: resources.client, accountId: resources.accountId, zone: zone) { updated in
+                ZoneDetailView(client: resources.client, zone: zone) { updated in
                     resources.replaceZone(updated)
                 }
                 .navigationBarTitleDisplayMode(.inline)

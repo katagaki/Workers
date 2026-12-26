@@ -5,9 +5,8 @@ struct WorkerBuildsView: View {
     let client: CloudflareClient
     let accountId: String
     let scriptName: String
-    let initialScriptTag: String?
 
-    @State private var resolvedScriptTag: String?
+    @State private var activeScriptTag: String?
     @State private var triggers: CachedResource<[WorkerBuildTrigger]>
     @State private var isShowingSetupSheet = false
     @State private var editingTrigger: WorkerBuildTrigger?
@@ -20,13 +19,8 @@ struct WorkerBuildsView: View {
         self.client = client
         self.accountId = accountId
         self.scriptName = scriptName
-        self.initialScriptTag = scriptTag
-        _resolvedScriptTag = State(initialValue: scriptTag)
+        _activeScriptTag = State(initialValue: scriptTag)
         _triggers = State(initialValue: CachedResource(key: "worker-builds-\(accountId)-\(scriptName)"))
-    }
-
-    private var activeScriptTag: String? {
-        resolvedScriptTag ?? initialScriptTag
     }
 
     private var isPermissionError: Bool {
@@ -200,7 +194,7 @@ struct WorkerBuildsView: View {
             if let scripts = try? await client.workerScripts(accountId: accountId),
                let matched = scripts.first(where: { $0.name == scriptName }) {
                 tag = matched.tag
-                resolvedScriptTag = matched.tag
+                activeScriptTag = matched.tag
             }
         }
         guard let scriptTag = tag else { return }

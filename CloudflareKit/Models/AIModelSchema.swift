@@ -2,7 +2,6 @@ import Foundation
 
 public struct AIModelSchema: Codable, Sendable {
     public let input: JSONValue
-    public let output: JSONValue
 
     public func supports(_ field: String) -> Bool {
         contains(field, in: input)

@@ -42,8 +42,6 @@ enum DemoRouter {
         body: [String: Any]?
     ) -> [String: Any]? {
         switch (method, parts.count, parts.first) {
-        case ("GET", 3, "user") where parts[2] == "verify":
-            return envelope(["id": DemoData.hex(1), "status": "active"])
         case ("GET", 1, "accounts"):
             return envelope([[
                 "id": DemoData.accountId,
@@ -173,7 +171,7 @@ enum DemoRouter {
             return envelope(records, info: ["page": 1, "per_page": 100, "count": records.count, "total_count": records.count, "total_pages": 1])
         case ("POST", ["dns_records"]):
             return envelope(DemoResources.record(from: body ?? [:], id: DemoData.hex(Int.random(in: 1000...999_999))))
-        case ("PUT", let path) where path.count == 2 && path[0] == "dns_records":
+        case ("PATCH", let path) where path.count == 2 && path[0] == "dns_records":
             return envelope(DemoResources.record(from: body ?? [:], id: path[1]))
         case ("DELETE", let path) where path.count == 2 && path[0] == "dns_records":
             return envelope(["id": path[1]])

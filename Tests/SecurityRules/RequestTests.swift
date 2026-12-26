@@ -1,39 +1,5 @@
 import Foundation
 
-final class RequestFixtures: @unchecked Sendable {
-    static let shared = RequestFixtures()
-    private let lock = NSLock()
-    private var responses: [(Int, Data)] = []
-    private var requests: [URLRequest] = []
-
-    func enqueue(status: Int = 200, json: String) {
-        lock.withLock { responses.append((status, Data(json.utf8))) }
-    }
-
-    func receive(_ request: URLRequest) -> (Int, Data) {
-        lock.withLock {
-            requests.append(request)
-            precondition(!responses.isEmpty, "Unexpected request")
-            return responses.removeFirst()
-        }
-    }
-
-    var lastRequest: URLRequest { lock.withLock { requests.last! } }
-}
-
-final class FixtureProtocol: URLProtocol {
-    override class func canInit(with request: URLRequest) -> Bool { true }
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-    override func stopLoading() {}
-    override func startLoading() {
-        let (status, data) = RequestFixtures.shared.receive(request)
-        let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
-        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: data)
-        client?.urlProtocolDidFinishLoading(self)
-    }
-}
-
 @main
 struct RequestTests {
     static let envelope = #"{"success":true,"errors":[],"result":{"id":"ruleset","rules":[{"id":"rule","action":"skip","expression":"true","description":"Advanced","enabled":true,"ref":"keep-ref","version":"2","action_parameters":{"ruleset":"current","phases":["http_ratelimit"],"response":{"content_type":"application/json","status_code":403}},"logging":{"enabled":true},"ratelimit":{"requests_per_period":5},"exposed_credential_check":{"username_expression":"http.request.uri.path"}}]}}"#

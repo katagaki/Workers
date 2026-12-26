@@ -6,14 +6,16 @@ struct WorkerAnalyticsSummary: View {
     let accountId: String
     let scriptName: String
     let range: AnalyticsRange
+    let refreshCount: Int
 
     @State private var analytics: CachedResource<[WorkerAnalyticsPoint]>
 
-    init(client: CloudflareClient, accountId: String, scriptName: String, range: AnalyticsRange) {
+    init(client: CloudflareClient, accountId: String, scriptName: String, range: AnalyticsRange, refreshCount: Int) {
         self.client = client
         self.accountId = accountId
         self.scriptName = scriptName
         self.range = range
+        self.refreshCount = refreshCount
         _analytics = State(initialValue: CachedResource(key: "worker-analytics-\(accountId)-\(scriptName)-\(range.rawValue)"))
     }
 
@@ -37,14 +39,8 @@ struct WorkerAnalyticsSummary: View {
 
     var body: some View {
         Group {
-            if analytics.value == nil, let error = analytics.error {
-                Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            } else if analytics.value == nil {
-                ProgressView()
-                    .frame(maxWidth: .infinity, minHeight: 160)
-            } else {
+            AnalyticsSectionStatus(resource: analytics, minHeight: 160)
+            if analytics.value != nil {
                 StatGrid(stats: [
                     Stat(title: .statsRequests, value: totalRequests.compactFormatted),
                     Stat(
@@ -79,7 +75,7 @@ struct WorkerAnalyticsSummary: View {
                 }
             }
         }
-        .task {
+        .task(id: refreshCount) {
             await analytics.refresh {
                 try await client.workerAnalytics(accountId: accountId, range: range, scriptName: scriptName)
             }

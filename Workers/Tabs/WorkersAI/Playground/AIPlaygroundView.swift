@@ -19,13 +19,10 @@ struct AIPlaygroundView: View {
                         }
                     }
                     .disabled(model.isRunning)
-                } else {
-                    AnalyticsSectionStatus(resource: model.models)
-                    if model.models.value?.isEmpty == true {
-                        Text(.workersAIPlaygroundNoModels).foregroundStyle(.secondary)
-                    }
+                } else if model.models.value != nil {
+                    Text(.workersAIPlaygroundNoModels).foregroundStyle(.secondary)
                 }
-                if let error = model.models.error { Text(error.localizedDescription).foregroundStyle(.secondary) }
+                AnalyticsSectionStatus(resource: model.models)
             } header: {
                 Text(.workersAIPlaygroundModel)
             } footer: {

@@ -140,37 +140,35 @@ struct WorkerGradualDeploymentSheet: View {
             }
             .interactiveDismissDisabled(isDeploying)
             .task {
-                seedSelection()
-                await versions.refresh {
+                seedSelection(isUpToDate: false)
+                let didRefresh = await versions.refresh {
                     try await client.workerVersions(accountId: accountId, scriptName: scriptName)
                 }
-                seedSelection()
+                seedSelection(isUpToDate: didRefresh)
             }
             .onChange(of: primaryVersionId) { _, _ in
                 if secondaryVersionId == primaryVersionId || secondaryVersionId.isEmpty {
                     secondaryVersionId = secondaryCandidates.first?.id ?? ""
                 }
             }
-            .onChange(of: isSplittingTraffic) { _, splitting in
-                if splitting && (secondaryVersionId.isEmpty || secondaryVersionId == primaryVersionId) {
-                    secondaryVersionId = secondaryCandidates.first?.id ?? ""
-                }
-            }
         }
     }
 
-    private func seedSelection() {
+    private func seedSelection(isUpToDate: Bool) {
         guard !sortedVersions.isEmpty else { return }
         if primaryVersionId.isEmpty {
-            if let activeVersions = activeDeployment?.versions, !activeVersions.isEmpty {
-                primaryVersionId = activeVersions[0].versionId
+            if let activeVersions = activeDeployment?.versions, let primary = activeVersions.first,
+               sortedVersions.contains(where: { $0.id == primary.versionId }) {
+                primaryVersionId = primary.versionId
                 if activeVersions.count >= 2 {
                     secondaryVersionId = activeVersions[1].versionId
-                    primaryPercentage = max(1, min(99, activeVersions[0].percentage.rounded()))
+                    primaryPercentage = max(1, min(99, primary.percentage.rounded()))
                     isSplittingTraffic = true
                 }
-            } else {
+            } else if isUpToDate {
                 primaryVersionId = sortedVersions[0].id
+            } else {
+                return
             }
         }
         if !sortedVersions.contains(where: { $0.id == primaryVersionId }) {

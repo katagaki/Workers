@@ -1,6 +1,6 @@
 import Foundation
 
-public struct DNSRecordInput: Codable, Hashable, Sendable {
+public struct DNSRecordInput: Hashable, Sendable {
     public var type: String
     public var name: String
     public var content: String
@@ -41,4 +41,40 @@ public struct DNSRecordInput: Codable, Hashable, Sendable {
 
     public static let supportedTypes = ["A", "AAAA", "CNAME", "MX", "TXT", "NS", "SRV", "CAA", "PTR"]
     public static let proxiableTypes: Set<String> = ["A", "AAAA", "CNAME"]
+
+    var acceptsPlainContent: Bool {
+        Self.supportedTypes.contains(type) && type != "SRV" && type != "CAA"
+    }
+
+    public func canSave(replacing original: DNSRecord?) -> Bool {
+        switch type {
+        case "SRV", "CAA": structuredData != nil || original?.content == content
+        default: true
+        }
+    }
+
+    // Cloudflare rejects SRV and CAA records that only carry a content string.
+    var structuredData: JSONValue? {
+        switch type {
+        case "SRV":
+            var fields = content.split(whereSeparator: \.isWhitespace).map(String.init)
+            let leadingPriority = fields.count == 4 ? Int(fields.removeFirst()) : nil
+            guard fields.count == 3, let priority = priority ?? leadingPriority,
+                  let weight = Int(fields[0]), let port = Int(fields[1]) else { return nil }
+            return .object([
+                "priority": .number(Double(priority)),
+                "weight": .number(Double(weight)),
+                "port": .number(Double(port)),
+                "target": .string(fields[2])
+            ])
+        case "CAA":
+            let fields = content.split(maxSplits: 2, whereSeparator: \.isWhitespace).map(String.init)
+            guard fields.count == 3, let flags = Int(fields[0]) else { return nil }
+            let value = fields[2].trimmingCharacters(in: CharacterSet(charactersIn: "\" "))
+            guard !value.isEmpty else { return nil }
+            return .object(["flags": .number(Double(flags)), "tag": .string(fields[1]), "value": .string(value)])
+        default:
+            return nil
+        }
+    }
 }

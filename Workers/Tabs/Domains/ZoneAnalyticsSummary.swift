@@ -8,6 +8,7 @@ struct ZoneAnalyticsSummary: View {
 
     @State private var analytics: CachedResource<[ZoneAnalyticsPoint]>
     @State private var outcomes: CachedResource<[ZoneOutcomePoint]>
+    @State private var uniqueVisitors: CachedResource<Int>
 
     init(client: CloudflareClient, zoneId: String, range: AnalyticsRange) {
         self.client = client
@@ -15,29 +16,27 @@ struct ZoneAnalyticsSummary: View {
         self.range = range
         _analytics = State(initialValue: CachedResource(key: "zone-analytics-\(zoneId)-\(range.rawValue)"))
         _outcomes = State(initialValue: CachedResource(key: "zone-outcomes-\(zoneId)-\(range.rawValue)"))
+        _uniqueVisitors = State(initialValue: CachedResource(key: "zone-uniques-\(zoneId)-\(range.rawValue)"))
     }
 
     var body: some View {
         Group {
-            if analytics.value == nil, let error = analytics.error {
-                Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            } else if let points = analytics.value {
-                ZoneTrafficContent(points: points, outcomes: outcomes.value, range: range)
-            } else {
-                ProgressView()
-                    .frame(maxWidth: .infinity, minHeight: 160)
+            AnalyticsSectionStatus(resource: analytics, minHeight: 160)
+            if let points = analytics.value {
+                ZoneTrafficContent(points: points, outcomes: outcomes.value, uniqueVisitors: uniqueVisitors.value, range: range)
             }
         }
         .task {
-            async let analyticsRefresh: Void = analytics.refresh {
+            async let analyticsRefresh = analytics.refresh {
                 try await client.zoneAnalytics(zoneIds: [zoneId], range: range)
             }
-            async let outcomesRefresh: Void = outcomes.refresh {
+            async let outcomesRefresh = outcomes.refresh {
                 try await client.zoneRequestOutcomes(zoneId: zoneId, range: range)
             }
-            _ = await (analyticsRefresh, outcomesRefresh)
+            async let uniqueVisitorsRefresh = uniqueVisitors.refresh {
+                try await client.zoneUniqueVisitors(zoneId: zoneId, range: range)
+            }
+            _ = await (analyticsRefresh, outcomesRefresh, uniqueVisitorsRefresh)
         }
     }
 }
