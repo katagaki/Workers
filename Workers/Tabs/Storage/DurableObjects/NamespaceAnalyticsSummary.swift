@@ -21,11 +21,8 @@ struct NamespaceAnalyticsSummary: View {
 
     var body: some View {
         Group {
-            if analytics.value == nil, let error = analytics.error {
-                Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            } else if let points = analytics.value {
+            AnalyticsSectionStatus(resource: analytics, minHeight: 160)
+            if let points = analytics.value {
                 StatGrid(stats: [
                     Stat(title: .statsRequests, value: points.reduce(0) { $0 + $1.requests }.compactFormatted)
                 ])
@@ -37,9 +34,6 @@ struct NamespaceAnalyticsSummary: View {
                     range: range,
                     tint: .orange
                 )
-            } else {
-                ProgressView()
-                    .frame(maxWidth: .infinity, minHeight: 160)
             }
         }
         .task(id: refreshCount) {

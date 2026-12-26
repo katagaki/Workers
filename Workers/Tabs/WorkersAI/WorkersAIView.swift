@@ -27,10 +27,6 @@ struct WorkersAIView: View {
                 Section {
                     AnalyticsRangePicker(range: $range)
                     AnalyticsSectionStatus(resource: analytics)
-                    if let error = analytics.error, analytics.value != nil {
-                        Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
-                            .foregroundStyle(.secondary)
-                    }
                     if analytics.value != nil, modelIds.isEmpty {
                         Text(.workersAIModelsEmpty).foregroundStyle(.secondary)
                     }

@@ -7,8 +7,8 @@ struct WorkersUsageSection: View {
     let refreshCount: Int
 
     @AppStorage private var plan: WorkersPlan
-    @State private var freeUsage: CachedResource<Int>
-    @State private var paidUsage: CachedResource<Int>
+    @State private var freeUsage: CachedResource<RequestUsage>
+    @State private var paidUsage: CachedResource<RequestUsage>
 
     init(client: CloudflareClient, account: Account, refreshCount: Int) {
         self.client = client
@@ -19,7 +19,7 @@ struct WorkersUsageSection: View {
         _paidUsage = State(initialValue: CachedResource(key: "usage-\(account.id)-paid"))
     }
 
-    private var usage: CachedResource<Int> {
+    private var usage: CachedResource<RequestUsage> {
         plan == .free ? freeUsage : paidUsage
     }
 
@@ -39,7 +39,7 @@ struct WorkersUsageSection: View {
         .task(id: "\(plan)-\(refreshCount)") {
             let start = plan.periodStart()
             await usage.refresh {
-                try await client.requestCount(accountId: account.id, since: start)
+                try await client.requestUsage(accountId: account.id, since: start)
             }
         }
     }
@@ -47,7 +47,8 @@ struct WorkersUsageSection: View {
     private var usageRow: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(plan == .free ? .moreUsageToday : .moreUsageMonth)
-            if let used = usage.value {
+            if let value = usage.value {
+                let used = value.requests
                 let limit = plan.includedRequests
                 let fraction = min(Double(used) / Double(limit), 1)
                 ProgressView(value: fraction)
@@ -55,6 +56,13 @@ struct WorkersUsageSection: View {
                 Text(.moreUsageRemaining(max(limit - used, 0).formatted(), limit.formatted()))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                if let error = usage.error {
+                    SavedDataErrorLabel(error: error)
+                } else if value.isMissingPagesFunctions {
+                    Label(.workersUsagePagesUnavailable, systemImage: "exclamationmark.triangle")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             } else if let error = usage.error {
                 Text(error.localizedDescription)
                     .font(.subheadline)

@@ -14,6 +14,8 @@ struct AnalyticsSectionStatus<Value: Codable>: View {
                 ProgressView()
                     .frame(maxWidth: .infinity, minHeight: minHeight)
             }
+        } else if let error = resource.error {
+            SavedDataErrorLabel(error: error)
         }
     }
 }

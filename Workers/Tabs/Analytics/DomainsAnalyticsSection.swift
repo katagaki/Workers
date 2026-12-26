@@ -38,8 +38,12 @@ struct DomainsAnalyticsSection: View {
 
     var body: some View {
         Section {
-            AnalyticsSectionStatus(resource: analytics)
-            if analytics.value != nil {
+            if zones.value == nil {
+                AnalyticsSectionStatus(resource: zones)
+            } else {
+                AnalyticsSectionStatus(resource: analytics)
+            }
+            if zones.value != nil, analytics.value != nil {
                 let requests = points.reduce(0) { $0 + $1.requests }
                 let cached = points.reduce(0) { $0 + $1.cachedRequests }
                 StatGrid(stats: [
@@ -75,7 +79,8 @@ struct DomainsAnalyticsSection: View {
         await zones.refresh {
             try await client.zones(accountId: accountId)
         }
-        let zoneIds = (zones.value ?? []).filter { $0.status == "active" }.map(\.id)
+        guard let loadedZones = zones.value else { return }
+        let zoneIds = loadedZones.filter { $0.status == "active" }.map(\.id)
         let chunks = stride(from: 0, to: zoneIds.count, by: Self.zonesPerQuery).map {
             Array(zoneIds[$0..<min($0 + Self.zonesPerQuery, zoneIds.count)])
         }

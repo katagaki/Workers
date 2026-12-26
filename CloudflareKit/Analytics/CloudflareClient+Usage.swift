@@ -1,15 +1,27 @@
 import Foundation
 
 public extension CloudflareClient {
-    func requestCount(accountId: String, since start: Date, until end: Date = .now) async throws -> Int {
+    func requestUsage(accountId: String, since start: Date, until end: Date = .now) async throws -> RequestUsage {
         async let workers = requestTotal(accountId: accountId, dataset: "workersInvocationsAdaptive", start: start, end: end)
-        async let pagesFunctions = try? requestTotal(
-            accountId: accountId,
-            dataset: "pagesFunctionsInvocationsAdaptiveGroups",
-            start: start,
-            end: end
-        )
-        return try await workers + (await pagesFunctions ?? 0)
+        async let pagesFunctions = pagesFunctionsTotal(accountId: accountId, start: start, end: end)
+        let (workersTotal, pagesTotal) = try await (workers, pagesFunctions)
+        return RequestUsage(requests: workersTotal + (pagesTotal ?? 0), isMissingPagesFunctions: pagesTotal == nil)
+    }
+
+    private func pagesFunctionsTotal(accountId: String, start: Date, end: Date) async throws -> Int? {
+        do {
+            return try await requestTotal(
+                accountId: accountId,
+                dataset: "pagesFunctionsInvocationsAdaptiveGroups",
+                start: start,
+                end: end
+            )
+        } catch let error as CloudflareError where error.isDatasetUnavailable {
+            return 0
+        } catch {
+            try Task.checkCancellation()
+            return nil
+        }
     }
 
     private func requestTotal(accountId: String, dataset: String, start: Date, end: Date) async throws -> Int {

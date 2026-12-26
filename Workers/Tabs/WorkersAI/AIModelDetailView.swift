@@ -36,9 +36,6 @@ struct AIModelDetailView: View {
                     SeriesChart(title: .statsRequests, points: chartPoints { Double($0.requests) }, range: range, tint: .orange)
                     SeriesChart(title: .workersAIUsageTitle, points: chartPoints { $0.neurons }, range: range, tint: .blue)
                 }
-                if let error = analytics.error, analytics.value != nil {
-                    Label(error.localizedDescription, systemImage: "exclamationmark.triangle").foregroundStyle(.secondary)
-                }
             }
         }
         .navigationTitle(modelId.split(separator: "/").last.map(String.init) ?? modelId)

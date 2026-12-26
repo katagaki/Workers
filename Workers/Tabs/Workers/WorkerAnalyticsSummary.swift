@@ -39,14 +39,8 @@ struct WorkerAnalyticsSummary: View {
 
     var body: some View {
         Group {
-            if analytics.value == nil, let error = analytics.error {
-                Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            } else if analytics.value == nil {
-                ProgressView()
-                    .frame(maxWidth: .infinity, minHeight: 160)
-            } else {
+            AnalyticsSectionStatus(resource: analytics, minHeight: 160)
+            if analytics.value != nil {
                 StatGrid(stats: [
                     Stat(title: .statsRequests, value: totalRequests.compactFormatted),
                     Stat(
