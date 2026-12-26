@@ -87,27 +87,29 @@ struct R2BucketView: View {
         .refreshable { await reload() }
     }
 
+    // Reloads as many pages as were loaded, and replaces the list only when every page succeeds.
     func reload() async {
-        let didRefresh = await firstPage.refresh {
-            try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix)
-        }
-        guard didRefresh || additionalPages.isEmpty else { return }
-        // Reload as many pages as were loaded, so going back or editing doesn't shorten the list.
         let pageCount = additionalPages.count
         var pages: [R2ObjectPage] = []
-        var cursor = firstPage.value?.nextCursor
-        while pages.count < pageCount, let pageCursor = cursor {
-            guard let page = try? await client.r2Objects(
-                accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: pageCursor
-            ) else {
-                if Task.isCancelled { return }
-                break
+        var cursor: String?
+        let didRefresh = await firstPage.refresh {
+            let first = try await client.r2Objects(accountId: accountId, bucketName: bucketName, prefix: prefix)
+            cursor = first.nextCursor
+            while pages.count < pageCount, let pageCursor = cursor {
+                let page = try await client.r2Objects(
+                    accountId: accountId, bucketName: bucketName, prefix: prefix, cursor: pageCursor
+                )
+                pages.append(page)
+                cursor = page.nextCursor
             }
-            pages.append(page)
-            cursor = page.nextCursor
+            return first
         }
-        additionalPages = pages
-        nextCursor = cursor
+        if didRefresh {
+            additionalPages = pages
+            nextCursor = cursor
+        } else if additionalPages.isEmpty {
+            nextCursor = firstPage.value?.nextCursor
+        }
     }
 
     func loadMore() async {
