@@ -194,12 +194,15 @@ extension CloudflareClient {
         guard let httpResponse = response as? HTTPURLResponse else {
             throw CloudflareError.invalidResponse
         }
-        if [401, 403].contains(httpResponse.statusCode) {
+        let decoded = try? CloudflareJSON.makeDecoder().decode(GraphQLResponse<DataType>.self, from: data)
+        let responseError = decoded?.errors.flatMap { errors in
+            errors.isEmpty ? nil : CloudflareError.graphQL(messages: errors.map(\.message))
+        }
+        if [401, 403].contains(httpResponse.statusCode), responseError?.isDatasetUnavailable != true {
             throw CloudflareError.http(statusCode: httpResponse.statusCode)
         }
-        let decoded = try? CloudflareJSON.makeDecoder().decode(GraphQLResponse<DataType>.self, from: data)
-        if let errors = decoded?.errors, !errors.isEmpty {
-            throw CloudflareError.graphQL(messages: errors.map(\.message))
+        if let responseError {
+            throw responseError
         }
         guard (200..<300).contains(httpResponse.statusCode) else {
             throw CloudflareError.http(statusCode: httpResponse.statusCode)

@@ -13,10 +13,9 @@ public enum CloudflareError: LocalizedError, Sendable {
     case r2CustomMetadataUnsupported(key: String)
     case r2CopyVerificationFailed(key: String)
 
-    // Cloudflare rejects datasets an account doesn't have with either a 403 or this message.
+    // Cloudflare documents this message for datasets an account doesn't have, even when the token is allowed.
     var isDatasetUnavailable: Bool {
         switch self {
-        case .http(statusCode: 403): true
         case .graphQL(let messages): messages.contains { $0.localizedCaseInsensitiveContains("does not have access to the path") }
         default: false
         }

@@ -91,12 +91,15 @@ extension OperationTests {
 
     private static func testRequestUsage(client: CloudflareClient, fixtures: RequestFixtures) async throws {
         let unavailable = #"{"data":null,"errors":[{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
+        let unauthorized = #"{"data":null,"errors":[{"message":"not authorized for that account"}]}"#
         let overloaded = #"{"data":null,"errors":[{"message":"unable to execute query, please try again later"}]}"#
         let pages = #"{"data":{"viewer":{"accounts":[{"pagesFunctionsInvocationsAdaptiveGroups":[{"sum":{"requests":5}}]}]}}}"#
         let cases: [(status: Int, json: String, requests: Int, isMissing: Bool)] = [
             (200, pages, 15, false),
             (200, unavailable, 10, false),
-            (403, "{}", 10, false),
+            (403, unavailable, 10, false),
+            (403, unauthorized, 10, true),
+            (403, "{}", 10, true),
             (200, overloaded, 10, true),
             (429, "{}", 10, true)
         ]
