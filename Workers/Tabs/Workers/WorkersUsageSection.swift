@@ -4,14 +4,16 @@ import SwiftUI
 struct WorkersUsageSection: View {
     let client: CloudflareClient
     let account: Account
+    let refreshCount: Int
 
     @AppStorage private var plan: WorkersPlan
     @State private var freeUsage: CachedResource<Int>
     @State private var paidUsage: CachedResource<Int>
 
-    init(client: CloudflareClient, account: Account) {
+    init(client: CloudflareClient, account: Account, refreshCount: Int) {
         self.client = client
         self.account = account
+        self.refreshCount = refreshCount
         _plan = AppStorage(wrappedValue: .free, "WorkersPlan.\(account.id)")
         _freeUsage = State(initialValue: CachedResource(key: "usage-\(account.id)-free"))
         _paidUsage = State(initialValue: CachedResource(key: "usage-\(account.id)-paid"))
@@ -34,7 +36,7 @@ struct WorkersUsageSection: View {
         } footer: {
             Text(plan == .free ? .moreUsageFreeFooter : .moreUsagePaidFooter)
         }
-        .task(id: plan) {
+        .task(id: "\(plan)-\(refreshCount)") {
             let start = plan.periodStart()
             await usage.refresh {
                 try await client.requestCount(accountId: account.id, since: start)

@@ -6,6 +6,7 @@ struct WorkersListView: View {
     let resources: AccountResources
 
     @State private var searchText = ""
+    @State private var refreshCount = 0
     @State private var path = NavigationPath()
     private let navigator = AppNavigator.shared
 
@@ -26,7 +27,8 @@ struct WorkersListView: View {
                 if let account = session.selectedAccount {
                     WorkersUsageSection(
                         client: resources.client,
-                        account: account
+                        account: account,
+                        refreshCount: refreshCount
                     )
                 }
                 RefreshErrorSection(resource: resources.scripts)
@@ -62,7 +64,10 @@ struct WorkersListView: View {
                 navigator.pendingRequest = nil
             }
             .task { await resources.reloadWorkers() }
-            .refreshable { await resources.reloadWorkers() }
+            .refreshable {
+                refreshCount += 1
+                await resources.reloadWorkers()
+            }
         }
     }
 

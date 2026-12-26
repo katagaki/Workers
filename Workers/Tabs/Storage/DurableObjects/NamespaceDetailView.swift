@@ -7,6 +7,7 @@ struct NamespaceDetailView: View {
     let namespace: DurableObjectNamespace
 
     @State private var range: AnalyticsRange = .day
+    @State private var refreshCount = 0
     @State private var firstPage: CachedResource<DurableObjectPage>
     @State private var additionalObjects: [DurableObjectInstance] = []
     @State private var nextCursor: String?
@@ -29,7 +30,7 @@ struct NamespaceDetailView: View {
             Section {
                 AnalyticsRangePicker(range: $range)
                     .listRowSeparator(.hidden)
-                NamespaceAnalyticsSummary(client: client, accountId: accountId, namespaceId: namespace.id, range: range)
+                NamespaceAnalyticsSummary(client: client, accountId: accountId, namespaceId: namespace.id, range: range, refreshCount: refreshCount)
                     .id(range)
             } header: {
                 Text(.tabsAnalytics)

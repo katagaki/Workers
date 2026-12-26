@@ -6,14 +6,16 @@ struct NamespaceAnalyticsSummary: View {
     let accountId: String
     let namespaceId: String
     let range: AnalyticsRange
+    let refreshCount: Int
 
     @State private var analytics: CachedResource<[DurableObjectAnalyticsPoint]>
 
-    init(client: CloudflareClient, accountId: String, namespaceId: String, range: AnalyticsRange) {
+    init(client: CloudflareClient, accountId: String, namespaceId: String, range: AnalyticsRange, refreshCount: Int) {
         self.client = client
         self.accountId = accountId
         self.namespaceId = namespaceId
         self.range = range
+        self.refreshCount = refreshCount
         _analytics = State(initialValue: CachedResource(key: "do-analytics-\(accountId)-\(namespaceId)-\(range.rawValue)"))
     }
 
@@ -40,7 +42,7 @@ struct NamespaceAnalyticsSummary: View {
                     .frame(maxWidth: .infinity, minHeight: 160)
             }
         }
-        .task {
+        .task(id: refreshCount) {
             await analytics.refresh {
                 try await client.durableObjectAnalytics(accountId: accountId, range: range, namespaceId: namespaceId)
             }
