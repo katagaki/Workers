@@ -19,8 +19,12 @@ public enum AnalyticsRange: String, Codable, CaseIterable, Identifiable, Sendabl
         self != .month
     }
 
-    public var bucketComponent: Calendar.Component {
+    public var bucket: AnalyticsBucket {
         usesHourlyBuckets ? .hour : .day
+    }
+
+    public var zoneTrafficBucket: AnalyticsBucket {
+        self == .day ? .hour : .day
     }
 
     public func interval(endingAt endDate: Date = .now) -> DateInterval {

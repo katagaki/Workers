@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AnalyticsSectionStatus<Value: Codable>: View {
     let resource: CachedResource<Value>
+    var minHeight: CGFloat = 120
 
     var body: some View {
         if resource.value == nil {
@@ -11,7 +12,7 @@ struct AnalyticsSectionStatus<Value: Codable>: View {
                     .foregroundStyle(.secondary)
             } else {
                 ProgressView()
-                    .frame(maxWidth: .infinity, minHeight: 120)
+                    .frame(maxWidth: .infinity, minHeight: minHeight)
             }
         }
     }

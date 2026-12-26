@@ -53,7 +53,8 @@ struct DomainsAnalyticsSection: View {
                     points: points.map {
                         ChartPoint(date: $0.date, series: zoneNames[$0.zoneId] ?? $0.zoneId, value: Double($0.requests))
                     },
-                    range: range
+                    range: range,
+                    bucket: range.zoneTrafficBucket
                 )
                 ForEach(totals.prefix(10), id: \.name) { total in
                     AnalyticsBreakdownRow(

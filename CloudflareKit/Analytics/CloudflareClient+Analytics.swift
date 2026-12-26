@@ -45,21 +45,19 @@ public extension CloudflareClient {
         guard !zoneIds.isEmpty else { return [] }
         let interval = range.interval()
         let zoneList = zoneIds.map(literal).joined(separator: ", ")
-        let groupsQuery: String
-        if range == .day {
-            groupsQuery = """
-            httpRequests1hGroups(limit: 1000, filter: { datetime_geq: \(literal(timestamp(interval.start))), datetime_lt: \(literal(timestamp(interval.end))) }, orderBy: [datetime_ASC]) {
+        let groupsQuery = switch range.zoneTrafficBucket {
+        case .hour:
+            """
+            httpRequests1hGroups(limit: 1000, filter: { \(zoneTrafficFilter(interval, bucket: .hour)) }, orderBy: [datetime_ASC]) {
               dimensions { datetime }
-              sum { requests cachedRequests bytes cachedBytes threats pageViews }
-              uniq { uniques }
+              sum { requests cachedRequests bytes threats }
             }
             """
-        } else {
-            groupsQuery = """
-            httpRequests1dGroups(limit: 1000, filter: { date_geq: \(literal(day(interval.start))), date_leq: \(literal(day(interval.end))) }, orderBy: [date_ASC]) {
+        case .day:
+            """
+            httpRequests1dGroups(limit: 1000, filter: { \(zoneTrafficFilter(interval, bucket: .day)) }, orderBy: [date_ASC]) {
               dimensions { date }
-              sum { requests cachedRequests bytes cachedBytes threats pageViews }
-              uniq { uniques }
+              sum { requests cachedRequests bytes threats }
             }
             """
         }
@@ -83,13 +81,30 @@ public extension CloudflareClient {
                     requests: group.sum.requests,
                     cachedRequests: group.sum.cachedRequests,
                     bytes: group.sum.bytes,
-                    cachedBytes: group.sum.cachedBytes,
-                    threats: group.sum.threats,
-                    pageViews: group.sum.pageViews,
-                    uniqueVisitors: group.uniq.uniques
+                    threats: group.sum.threats
                 )
             }
         }
+    }
+
+    // Visitors repeat across buckets, so only a query without dimensions counts each one once.
+    func zoneUniqueVisitors(zoneId: String, range: AnalyticsRange) async throws -> Int {
+        let bucket = range.zoneTrafficBucket
+        let dataset = bucket == .hour ? "httpRequests1hGroups" : "httpRequests1dGroups"
+        let query = """
+        {
+          viewer {
+            zones(filter: { zoneTag_in: [\(literal(zoneId))] }) {
+              \(dataset)(limit: 1, filter: { \(zoneTrafficFilter(range.interval(), bucket: bucket)) }) {
+                uniq { uniques }
+              }
+            }
+          }
+        }
+        """
+        let data: ViewerData<ZonesViewer<ZoneUniqueVisitorsData>> = try await graphQL(query)
+        let zone = data.viewer.zones.first
+        return (zone?.httpRequests1hGroups ?? zone?.httpRequests1dGroups)?.first?.uniq.uniques ?? 0
     }
 
     func zoneRequestOutcomes(zoneId: String, range: AnalyticsRange) async throws -> [ZoneOutcomePoint] {
@@ -206,6 +221,15 @@ extension CloudflareClient {
 
     func timestamp(_ date: Date) -> String {
         date.formatted(.iso8601)
+    }
+
+    private func zoneTrafficFilter(_ interval: DateInterval, bucket: AnalyticsBucket) -> String {
+        switch bucket {
+        case .hour:
+            "datetime_geq: \(literal(timestamp(interval.start))), datetime_lt: \(literal(timestamp(interval.end)))"
+        case .day:
+            "date_geq: \(literal(day(interval.start))), date_leq: \(literal(day(interval.end)))"
+        }
     }
 
     private func day(_ date: Date) -> String {

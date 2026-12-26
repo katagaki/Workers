@@ -17,6 +17,7 @@ struct SeriesChart: View {
     var title: LocalizedStringResource?
     let points: [ChartPoint]
     let range: AnalyticsRange
+    var bucket: AnalyticsBucket?
     var style: Style = .area
     var tint: Color? = nil
     var series: [Series] = []
@@ -25,6 +26,10 @@ struct SeriesChart: View {
 
     private static let maximumSeries = 6
     private static let otherSeries = String(localized: .sharedOther)
+
+    private var resolvedBucket: AnalyticsBucket {
+        bucket ?? range.bucket
+    }
 
     private var foldedPoints: [ChartPoint] {
         var totals: [String: Double] = [:]
@@ -82,24 +87,24 @@ struct SeriesChart: View {
     }
 
     private var chart: some View {
-        Chart(foldedPoints.filledBuckets(for: range, seriesNames: seriesNames)) { point in
+        Chart(foldedPoints.filledBuckets(for: range, bucket: resolvedBucket, seriesNames: seriesNames)) { point in
             switch style {
             case .area:
                 AreaMark(
-                    x: .value("Time", point.date, unit: range.bucketComponent),
+                    x: .value("Time", point.date, unit: resolvedBucket.component),
                     y: .value("Value", point.value),
                     stacking: .standard
                 )
                 .foregroundStyle(by: .value("Series", point.series))
             case .line:
                 LineMark(
-                    x: .value("Time", point.date, unit: range.bucketComponent),
+                    x: .value("Time", point.date, unit: resolvedBucket.component),
                     y: .value("Value", point.value)
                 )
                 .foregroundStyle(by: .value("Series", point.series))
             case .bar:
                 BarMark(
-                    x: .value("Time", point.date, unit: range.bucketComponent),
+                    x: .value("Time", point.date, unit: resolvedBucket.component),
                     y: .value("Value", point.value)
                 )
                 .foregroundStyle(by: .value("Series", point.series))

@@ -79,6 +79,13 @@ enum DemoAnalytics {
 
         let zoneIds = zoneTags(in: query)
         let groupsKey = isHourly ? "httpRequests1hGroups" : "httpRequests1dGroups"
+        if query.contains("uniq {") {
+            let zones = DemoData.zones.filter { zoneIds.contains($0.id) }.map { zone -> [String: Any] in
+                let uniques = Int(zone.baseRequests * bucketScale * Double(buckets.count) / 30)
+                return [groupsKey: [["uniq": ["uniques": uniques]]]]
+            }
+            return ["viewer": ["zones": zones]]
+        }
         let zones = DemoData.zones.filter { zoneIds.contains($0.id) }.map { zone -> [String: Any] in
             let groups = buckets.enumerated().map { index, date -> [String: Any] in
                 let seed = DemoData.stableHash(zone.id) &+ index
@@ -91,11 +98,8 @@ enum DemoAnalytics {
                         "requests": requests,
                         "cachedRequests": cachedRequests,
                         "bytes": bytes,
-                        "cachedBytes": bytes * 6 / 10,
-                        "threats": Int(Double(requests) * 0.002 * DemoData.noise(seed + 3)),
-                        "pageViews": requests / 4
-                    ],
-                    "uniq": ["uniques": max(1, requests / 9)]
+                        "threats": Int(Double(requests) * 0.002 * DemoData.noise(seed + 3))
+                    ]
                 ]
             }
             return ["zoneTag": zone.id, groupsKey: groups]
@@ -104,7 +108,8 @@ enum DemoAnalytics {
     }
 
     private static func timeBuckets(start: Date, hourly: Bool) -> [Date] {
-        let calendar = Calendar(identifier: .gregorian)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
         let component: Calendar.Component = hourly ? .hour : .day
         var date = calendar.dateInterval(of: component, for: start)?.start ?? start
         var dates: [Date] = []
