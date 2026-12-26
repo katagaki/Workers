@@ -59,10 +59,10 @@ struct NamespacesListView: View {
     }
 
     private func reload() async {
-        async let namespacesLoad: Void = namespaces.refresh {
+        async let namespacesLoad = namespaces.refresh {
             try await client.durableObjectNamespaces(accountId: accountId)
         }
-        async let analyticsLoad: Void = analytics.refresh {
+        async let analyticsLoad = analytics.refresh {
             try await client.durableObjectAnalytics(accountId: accountId, range: .day)
         }
         _ = await (namespacesLoad, analyticsLoad)

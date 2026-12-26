@@ -31,10 +31,10 @@ struct ZoneAnalyticsSummary: View {
             }
         }
         .task {
-            async let analyticsRefresh: Void = analytics.refresh {
+            async let analyticsRefresh = analytics.refresh {
                 try await client.zoneAnalytics(zoneIds: [zoneId], range: range)
             }
-            async let outcomesRefresh: Void = outcomes.refresh {
+            async let outcomesRefresh = outcomes.refresh {
                 try await client.zoneRequestOutcomes(zoneId: zoneId, range: range)
             }
             _ = await (analyticsRefresh, outcomesRefresh)

@@ -52,16 +52,16 @@ final class AccountResources {
     }
 
     func reloadWorkers() async {
-        async let scriptsLoad: Void = scripts.refresh {
+        async let scriptsLoad = scripts.refresh {
             try await client.workerScripts(accountId: accountId)
         }
-        async let analyticsLoad: Void = workerAnalytics.refresh {
+        async let analyticsLoad = workerAnalytics.refresh {
             try await client.workerAnalytics(accountId: accountId, range: .day)
         }
-        _ = await (scriptsLoad, analyticsLoad)
+        let (_, didLoadAnalytics) = await (scriptsLoad, analyticsLoad)
         if let scripts = scripts.value {
             SharedAccountStore.store(scripts.map { WorkerEntity(accountId: accountId, name: $0.name) }, key: "Workers.\(accountId)")
-            if let points = workerAnalytics.value {
+            if didLoadAnalytics, let points = workerAnalytics.value {
                 for script in scripts {
                     let snapshot = WorkerWidgetSnapshot(worker: WorkerEntity(accountId: accountId, name: script.name), analytics: points.filter { $0.scriptName == script.name })
                     SharedAccountStore.store(snapshot, key: snapshot.cacheKey)
@@ -83,16 +83,16 @@ final class AccountResources {
     }
 
     func reloadStorage() async {
-        async let durableObjectsLoad: Void = durableObjectNamespaces.refresh {
+        async let durableObjectsLoad = durableObjectNamespaces.refresh {
             try await client.durableObjectNamespaces(accountId: accountId)
         }
-        async let kvLoad: Void = kvNamespaces.refresh {
+        async let kvLoad = kvNamespaces.refresh {
             try await client.kvNamespaces(accountId: accountId)
         }
-        async let r2Load: Void = buckets.refresh {
+        async let r2Load = buckets.refresh {
             try await client.r2Buckets(accountId: accountId)
         }
-        async let d1Load: Void = databases.refresh {
+        async let d1Load = databases.refresh {
             try await client.d1Databases(accountId: accountId)
         }
         _ = await (durableObjectsLoad, kvLoad, r2Load, d1Load)

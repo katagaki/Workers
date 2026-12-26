@@ -144,13 +144,13 @@ struct WorkerDetailView: View {
     }
 
     private func reload() async {
-        async let settingsLoad: Void = settings.refresh {
+        async let settingsLoad = settings.refresh {
             try await client.workerSettings(accountId: accountId, scriptName: script.name)
         }
-        async let statusLoad: Void = subdomainStatus.refresh {
+        async let statusLoad = subdomainStatus.refresh {
             try await client.workerSubdomainStatus(accountId: accountId, scriptName: script.name)
         }
-        async let subdomainLoad: Void = accountSubdomain.refresh {
+        async let subdomainLoad = accountSubdomain.refresh {
             try await client.workersSubdomain(accountId: accountId)
         }
         _ = await (settingsLoad, statusLoad, subdomainLoad)

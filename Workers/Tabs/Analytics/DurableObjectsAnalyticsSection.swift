@@ -64,10 +64,10 @@ struct DurableObjectsAnalyticsSection: View {
             Text(.tabsDurableObjects)
         }
         .task {
-            async let namespacesLoad: Void = namespaces.refresh {
+            async let namespacesLoad = namespaces.refresh {
                 try await client.durableObjectNamespaces(accountId: accountId)
             }
-            async let analyticsLoad: Void = analytics.refresh {
+            async let analyticsLoad = analytics.refresh {
                 try await client.durableObjectAnalytics(accountId: accountId, range: range)
             }
             _ = await (namespacesLoad, analyticsLoad)
