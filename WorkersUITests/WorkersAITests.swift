@@ -20,7 +20,7 @@ final class WorkersAITests: XCTestCase {
         app.buttons["PlaygroundRun"].tap()
         let response = app.staticTexts["PlaygroundResponse"]
         XCTAssertTrue(response.waitForExistence(timeout: 15))
-        XCTAssertTrue(response.label.contains("sample response"))
+        XCTAssertTrue(response.label.contains("Sample response"))
     }
 
     func testUsageAndModelDetails() {
