@@ -16,8 +16,10 @@ public enum CloudflareError: LocalizedError, Sendable {
     // Cloudflare documents this message for datasets an account doesn't have, even when the token is allowed.
     var isDatasetUnavailable: Bool {
         switch self {
-        case .graphQL(let messages): messages.contains { $0.localizedCaseInsensitiveContains("does not have access to the path") }
-        default: false
+        case .graphQL(let messages):
+            !messages.isEmpty && messages.allSatisfy { $0.localizedCaseInsensitiveContains("does not have access to the path") }
+        default:
+            false
         }
     }
 

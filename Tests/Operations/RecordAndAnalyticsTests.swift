@@ -91,13 +91,19 @@ extension OperationTests {
 
     private static func testRequestUsage(client: CloudflareClient, fixtures: RequestFixtures) async throws {
         let unavailable = #"{"data":null,"errors":[{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
+        let allUnavailable = #"{"data":null,"errors":[{"message":"account 'account' does not have access to the path"},{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
         let unauthorized = #"{"data":null,"errors":[{"message":"not authorized for that account"}]}"#
+        let mixed = #"{"data":null,"errors":[{"message":"not authorized for that account"},{"message":"account 'account' does not have access to the path. Refer to the documentation"}]}"#
         let overloaded = #"{"data":null,"errors":[{"message":"unable to execute query, please try again later"}]}"#
         let pages = #"{"data":{"viewer":{"accounts":[{"pagesFunctionsInvocationsAdaptiveGroups":[{"sum":{"requests":5}}]}]}}}"#
+        precondition(!CloudflareError.graphQL(messages: []).isDatasetUnavailable)
         let cases: [(status: Int, json: String, requests: Int, isMissing: Bool)] = [
             (200, pages, 15, false),
             (200, unavailable, 10, false),
+            (200, allUnavailable, 10, false),
             (403, unavailable, 10, false),
+            (200, mixed, 10, true),
+            (403, mixed, 10, true),
             (403, unauthorized, 10, true),
             (403, "{}", 10, true),
             (200, overloaded, 10, true),
