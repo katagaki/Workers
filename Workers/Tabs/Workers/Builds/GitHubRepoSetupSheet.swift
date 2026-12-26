@@ -223,6 +223,11 @@ struct GitHubRepoSetupSheet: View {
                 }
             }
         } catch {
+            if ownerName.caseInsensitiveCompare(parsed.owner) != .orderedSame
+                || repoName.caseInsensitiveCompare(parsed.name) != .orderedSame {
+                ownerId = ""
+                repoId = ""
+            }
             ownerName = parsed.owner
             repoName = parsed.name
             isManualIDsExpanded = true
