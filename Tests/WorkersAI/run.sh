@@ -16,6 +16,7 @@ xcrun swiftc -swift-version 6 -module-cache-path "$testDirectory/cache" \
     CloudflareKit/Client/CloudflareClient.swift \
     CloudflareKit/Analytics/*.swift \
     "$derivedDataDirectory/Build/Intermediates.noindex/Workers.build/Debug-iphonesimulator/CloudflareKit.build/DerivedSources/GeneratedStringSymbols_Localizable.swift" \
+    Tests/Shared/RequestFixtures.swift \
     Tests/WorkersAI/RequestTests.swift \
     -o "$testDirectory/RequestTests"
 "$testDirectory/RequestTests"
