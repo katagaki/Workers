@@ -67,18 +67,7 @@ struct NamespaceDetailView: View {
                     DurableObjectRow(object: object)
                 }
                 if nextCursor != nil {
-                    Button {
-                        Task { await loadMore() }
-                    } label: {
-                        HStack {
-                            Text(.durableObjectsObjectsLoadMore)
-                            Spacer()
-                            if isLoadingMore {
-                                ProgressView()
-                            }
-                        }
-                    }
-                    .disabled(isLoadingMore)
+                    LoadMoreButton(isLoading: isLoadingMore) { await loadMore() }
                 }
             } header: {
                 Text(.durableObjectsObjectsHeader)

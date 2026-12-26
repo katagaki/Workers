@@ -11,20 +11,6 @@ public struct GitHubRepositoryInfo: Hashable, Sendable {
         "\(ownerLogin)/\(repositoryName)"
     }
 
-    public init(
-        ownerId: String,
-        ownerLogin: String,
-        repositoryId: String,
-        repositoryName: String,
-        defaultBranch: String? = nil
-    ) {
-        self.ownerId = ownerId
-        self.ownerLogin = ownerLogin
-        self.repositoryId = repositoryId
-        self.repositoryName = repositoryName
-        self.defaultBranch = defaultBranch
-    }
-
     public static func parseRepositoryReference(_ rawInput: String) -> (owner: String, name: String)? {
         var trimmed = rawInput.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasSuffix(".git") {

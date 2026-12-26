@@ -16,10 +16,6 @@ struct SettingsIcon: View {
         self.color = color
     }
 
-    init(systemImage: String, color: Color) {
-        self.init(glyph: .system(systemImage), color: color)
-    }
-
     private func glyphPointSize(for systemImage: String) -> CGFloat {
         let referencePointSize: CGFloat = 100
         let configuration = UIImage.SymbolConfiguration(pointSize: referencePointSize, weight: .semibold)

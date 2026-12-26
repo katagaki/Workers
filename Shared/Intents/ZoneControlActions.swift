@@ -15,14 +15,7 @@ struct SetZoneUnderAttackIntent: SetValueIntent {
         guard let zone else { throw IntentError.zoneNotFound }
         try await requestConfirmation(dialog: IntentDialog(.controlsAttackConfirm(zone.name)))
         let client = try IntentContext.client(zone: zone)
-        let current = try await client.zoneSecurityLevel(zoneId: zone.id)
-        guard current.isUnderAttack != value else {
-            return .result(dialog: IntentDialog(.controlsAttackResult(zone.name)))
-        }
-        let key = "SecurityLevel.\(zone.id)"
-        if value && !current.isUnderAttack { SharedAccountStore.defaults.set(current.value, forKey: key) }
-        let previous = SharedAccountStore.defaults.string(forKey: key) ?? "medium"
-        _ = try await client.setZoneUnderAttack(zoneId: zone.id, enabled: value, restoredLevel: previous)
+        try await client.toggleUnderAttack(zone: zone, enabled: value)
         ControlCenter.shared.reloadAllControls()
         return .result(dialog: IntentDialog(.controlsAttackResult(zone.name)))
     }

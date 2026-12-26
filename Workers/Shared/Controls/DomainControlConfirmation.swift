@@ -66,13 +66,7 @@ struct DomainControlConfirmation: View {
                 _ = try await client.setZonePaused(zoneId: request.zone.id, paused: request.enabled)
                 if let accountID = request.zone.accountId { DiskCache.shared.remove(for: "zones-\(accountID)") }
             case .underAttack:
-                let current = try await client.zoneSecurityLevel(zoneId: request.zone.id)
-                if current.isUnderAttack != request.enabled {
-                    let key = "SecurityLevel.\(request.zone.id)"
-                    if request.enabled { SharedAccountStore.defaults.set(current.value, forKey: key) }
-                    let previous = SharedAccountStore.defaults.string(forKey: key) ?? "medium"
-                    _ = try await client.setZoneUnderAttack(zoneId: request.zone.id, enabled: request.enabled, restoredLevel: previous)
-                }
+                try await client.toggleUnderAttack(zone: request.zone, enabled: request.enabled)
             case .purge:
                 try await client.purgeEverything(zoneId: request.zone.id)
             }

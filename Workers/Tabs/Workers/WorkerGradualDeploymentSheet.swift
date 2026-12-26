@@ -151,11 +151,6 @@ struct WorkerGradualDeploymentSheet: View {
                     secondaryVersionId = secondaryCandidates.first?.id ?? ""
                 }
             }
-            .onChange(of: isSplittingTraffic) { _, splitting in
-                if splitting && (secondaryVersionId.isEmpty || secondaryVersionId == primaryVersionId) {
-                    secondaryVersionId = secondaryCandidates.first?.id ?? ""
-                }
-            }
         }
     }
 

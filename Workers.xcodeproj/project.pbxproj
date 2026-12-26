@@ -83,7 +83,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-				WidgetsLiveActivity.swift,
 			);
 			target = E4EC798E307B22A700D079A7 /* Widgets */;
 		};

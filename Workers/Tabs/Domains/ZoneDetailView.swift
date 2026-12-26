@@ -3,7 +3,6 @@ import SwiftUI
 
 struct ZoneDetailView: View {
     let client: CloudflareClient
-    let accountId: String
     var onUpdate: ((Zone) -> Void)?
 
     @State private var zone: Zone
@@ -13,9 +12,8 @@ struct ZoneDetailView: View {
     @State private var isWorking = false
     @State private var actionMessage: ActionMessage?
 
-    init(client: CloudflareClient, accountId: String, zone: Zone, onUpdate: ((Zone) -> Void)? = nil) {
+    init(client: CloudflareClient, zone: Zone, onUpdate: ((Zone) -> Void)? = nil) {
         self.client = client
-        self.accountId = accountId
         self.onUpdate = onUpdate
         _zone = State(initialValue: zone)
     }

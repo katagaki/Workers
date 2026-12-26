@@ -42,8 +42,6 @@ enum DemoRouter {
         body: [String: Any]?
     ) -> [String: Any]? {
         switch (method, parts.count, parts.first) {
-        case ("GET", 3, "user") where parts[2] == "verify":
-            return envelope(["id": DemoData.hex(1), "status": "active"])
         case ("GET", 1, "accounts"):
             return envelope([[
                 "id": DemoData.accountId,

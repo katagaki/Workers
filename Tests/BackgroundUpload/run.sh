@@ -13,7 +13,6 @@ xcrun swiftc -parse-as-library -swift-version 6 -module-cache-path "$testDirecto
     CloudflareKit/Client/CloudflareClient.swift \
     CloudflareKit/Client/CloudflareClient+Accounts.swift \
     CloudflareKit/Models/Account.swift \
-    CloudflareKit/Models/TokenVerification.swift \
     CloudflareKit/Models/UserProfile.swift \
     "$derivedDataDirectory/Build/Intermediates.noindex/Workers.build/Debug-iphonesimulator/CloudflareKit.build/DerivedSources/GeneratedStringSymbols_Localizable.swift" \
     Tests/BackgroundUpload/Harness.swift -o "$testDirectory/harness"

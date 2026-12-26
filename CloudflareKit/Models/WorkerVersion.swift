@@ -6,7 +6,6 @@ public struct WorkerVersion: Codable, Hashable, Identifiable, Sendable {
         public let modifiedOn: Date?
         public let authorEmail: String?
         public let source: String?
-        public let hasPreview: Bool?
     }
 
     public let id: String

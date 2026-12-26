@@ -26,7 +26,7 @@ struct WorkerVersionsView: View {
             ForEach(sortedVersions) { version in
                 VersionRow(version: version)
                 Button(.workersDeploymentRedeploy) {
-                    pendingAction = WorkerDeploymentAction(version: version)
+                    pendingAction = WorkerDeploymentAction(versionId: version.id)
                 }
             }
         }

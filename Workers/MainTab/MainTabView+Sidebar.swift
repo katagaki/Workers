@@ -60,7 +60,7 @@ extension MainTabView {
                 Tab(zone.name, systemImage: "globe", value: AppTab.zone(id: zone.id)) {
                     accountScoped { resources in
                         NavigationStack {
-                            ZoneDetailView(client: resources.client, accountId: resources.accountId, zone: zone) { updated in
+                            ZoneDetailView(client: resources.client, zone: zone) { updated in
                                 resources.replaceZone(updated)
                             }
                             .navigationBarTitleDisplayMode(.large)

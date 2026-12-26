@@ -9,7 +9,6 @@ public struct WorkerDeployment: Codable, Hashable, Identifiable, Sendable {
     public let id: String
     public let createdOn: Date
     public let source: String?
-    public let strategy: String?
     public let authorEmail: String?
     public let annotations: WorkerAnnotations?
     public let versions: [VersionAllocation]

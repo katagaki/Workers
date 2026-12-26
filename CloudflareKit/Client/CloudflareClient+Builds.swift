@@ -20,13 +20,6 @@ public extension CloudflareClient {
         )
     }
 
-    func deleteBuildRepoConnection(accountId: String, connectionId: String) async throws {
-        let _: APIEnvelope<JSONValue> = try await send(
-            .delete,
-            path: "accounts/\(accountId)/builds/repos/connections/\(connectionId)"
-        )
-    }
-
     func createBuildTrigger(
         accountId: String,
         input: WorkerBuildTriggerInput
@@ -78,18 +71,11 @@ public extension CloudflareClient {
 
     func buildConfigAutofill(
         accountId: String,
-        providerType: String = "github",
         providerAccountId: String,
-        repositoryId: String,
-        rootDirectory: String? = nil
+        repositoryId: String
     ) async throws -> WorkerBuildConfigAutofill {
-        var query: [URLQueryItem] = []
-        if let rootDirectory, !rootDirectory.isEmpty {
-            query.append(URLQueryItem(name: "root_directory", value: rootDirectory))
-        }
-        return try await result(
-            path: "accounts/\(accountId)/builds/repos/\(providerType)/\(providerAccountId)/\(repositoryId)/config_autofill",
-            query: query
+        try await result(
+            path: "accounts/\(accountId)/builds/repos/github/\(providerAccountId)/\(repositoryId)/config_autofill"
         )
     }
 

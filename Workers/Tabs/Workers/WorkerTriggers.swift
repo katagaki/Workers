@@ -1,5 +1,4 @@
 import CloudflareKit
-import SwiftUI
 
 struct WorkerTriggers: Codable {
     let customDomains: [WorkerCustomDomain]

@@ -52,8 +52,7 @@ public final class CloudflareClient: Sendable {
         _ method: HTTPMethod = .get,
         path: String,
         query: [URLQueryItem] = [],
-        body: Data? = nil,
-        as resultType: Result.Type = Result.self
+        body: Data? = nil
     ) async throws -> APIEnvelope<Result> {
         let request = try makeRequest(method, path: path, query: query, body: body)
         let (data, response) = try await session.data(for: request)
