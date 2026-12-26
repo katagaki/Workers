@@ -5286,6 +5286,76 @@
         }
       }
     },
+    "DNS.Editor.Content.SrvPrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight port target, e.g. 5 5060 sip.example.com"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重み ポート ターゲット（例: 5 5060 sip.example.com）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가중치 포트 대상(예: 5 5060 sip.example.com)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "权重 端口 目标（例如 5 5060 sip.example.com）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "權重 連接埠 目標（例如 5 5060 sip.example.com）"
+          }
+        }
+      }
+    },
+    "DNS.Editor.Content.CaaPrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flags tag value, e.g. 0 issue \"letsencrypt.org\""
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フラグ タグ 値（例: 0 issue \"letsencrypt.org\"）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "플래그 태그 값(예: 0 issue \"letsencrypt.org\")"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标志 标签 值（例如 0 issue \"letsencrypt.org\"）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旗標 標籤 值（例如 0 issue \"letsencrypt.org\"）"
+          }
+        }
+      }
+    },
     "DNS.Editor.Content.Target": {
       "extractionState": "manual",
       "localizations": {

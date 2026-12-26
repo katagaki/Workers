@@ -30,11 +30,15 @@ public extension CloudflareClient {
     }
 
     func createDNSRecord(zoneId: String, record: DNSRecordInput) async throws -> DNSRecord {
-        try await result(.post, path: "zones/\(zoneId)/dns_records", body: try encode(record))
+        try await result(.post, path: "zones/\(zoneId)/dns_records", body: try encode(DNSRecordPayload(record)))
     }
 
-    func updateDNSRecord(zoneId: String, recordId: String, record: DNSRecordInput) async throws -> DNSRecord {
-        try await result(.put, path: "zones/\(zoneId)/dns_records/\(recordId)", body: try encode(record))
+    func updateDNSRecord(zoneId: String, original: DNSRecord, record: DNSRecordInput) async throws -> DNSRecord {
+        try await result(
+            .patch,
+            path: "zones/\(zoneId)/dns_records/\(original.id)",
+            body: try encode(DNSRecordPayload(record, replacing: original))
+        )
     }
 
     func deleteDNSRecord(zoneId: String, recordId: String) async throws {

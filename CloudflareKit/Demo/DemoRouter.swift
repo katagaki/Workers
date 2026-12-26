@@ -173,7 +173,7 @@ enum DemoRouter {
             return envelope(records, info: ["page": 1, "per_page": 100, "count": records.count, "total_count": records.count, "total_pages": 1])
         case ("POST", ["dns_records"]):
             return envelope(DemoResources.record(from: body ?? [:], id: DemoData.hex(Int.random(in: 1000...999_999))))
-        case ("PUT", let path) where path.count == 2 && path[0] == "dns_records":
+        case ("PATCH", let path) where path.count == 2 && path[0] == "dns_records":
             return envelope(DemoResources.record(from: body ?? [:], id: path[1]))
         case ("DELETE", let path) where path.count == 2 && path[0] == "dns_records":
             return envelope(["id": path[1]])
