@@ -84,8 +84,13 @@ struct DNSRecordEditorView: View {
                         .textInputAutocapitalization(.never)
                         .keyboardType(input.type == "A" || input.type == "AAAA" ? .numbersAndPunctuation : .default)
                     if usesPriority {
-                        TextField(.dnsEditorPriority, text: $priorityText)
-                            .keyboardType(.numberPad)
+                        TextField(.dnsEditorPriority, text: Binding(
+                            get: { payload.contentPriority.map(String.init) ?? priorityText },
+                            set: { priorityText = $0 }
+                        ))
+                        .keyboardType(.numberPad)
+                        .disabled(payload.contentPriority != nil)
+                        .foregroundStyle(payload.contentPriority == nil ? .primary : .secondary)
                     }
                 } footer: {
                     Text(.dnsEditorNameFooter(zone.name))

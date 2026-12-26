@@ -48,6 +48,19 @@ extension OperationTests {
         precondition(!DNSRecordInput(type: "CAA", name: "@", content: "letsencrypt.org").canSave(replacing: nil))
         precondition(!DNSRecordInput(type: "SRV", name: "@", content: "5 sip.example.com", priority: 1).canSave(replacing: nil))
 
+        let pasted = DNSRecordInput(type: "SRV", name: "_sip._tcp", content: "20 5 5060 sip.example.com", priority: 10)
+        precondition(pasted.contentPriority == 20 && service.contentPriority == nil && authority.contentPriority == nil)
+        fixtures.enqueue(json: #"{"success":true,"result":\#(json)}"#)
+        _ = try await client.createDNSRecord(zoneId: "zone", record: pasted)
+        let pastedBody = try requestBody(fixtures)
+        let pastedData = pastedBody["data"] as! [String: Any]
+        precondition(pastedBody["priority"] as? Int == 20 && pastedData["priority"] as? Int == 20)
+        precondition(pastedData["weight"] as? Int == 5 && pastedData["port"] as? Int == 5060)
+        for malformed in ["abc", "1.5", "-1", "65536"] {
+            let input = DNSRecordInput(type: "SRV", name: "@", content: "\(malformed) 5 5060 sip.example.com", priority: 10)
+            precondition(!input.canSave(replacing: nil), "A malformed priority must not fall back to the field")
+        }
+
         let zone = try await demo.zones(accountId: "8d2c4f1e9a7b4c3d5e6f708192a3b4c5")[0]
         let created = try await demo.createDNSRecord(zoneId: zone.id, record: authority)
         precondition(created.content == authority.content)

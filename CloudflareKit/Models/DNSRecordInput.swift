@@ -53,13 +53,23 @@ public struct DNSRecordInput: Hashable, Sendable {
         }
     }
 
+    private var serviceFields: [String] {
+        content.split(whereSeparator: \.isWhitespace).map(String.init)
+    }
+
+    public var contentPriority: Int? {
+        guard type == "SRV", serviceFields.count == 4 else { return nil }
+        return UInt16(serviceFields[0]).map(Int.init)
+    }
+
     // Cloudflare rejects SRV and CAA records that only carry a content string.
     var structuredData: JSONValue? {
         switch type {
         case "SRV":
-            var fields = content.split(whereSeparator: \.isWhitespace).map(String.init)
-            let leadingPriority = fields.count == 4 ? Int(fields.removeFirst()) : nil
-            guard fields.count == 3, let priority = priority ?? leadingPriority,
+            var fields = serviceFields
+            let hasContentPriority = fields.count == 4
+            if hasContentPriority { fields.removeFirst() }
+            guard fields.count == 3, let priority = hasContentPriority ? contentPriority : priority,
                   let weight = Int(fields[0]), let port = Int(fields[1]) else { return nil }
             return .object([
                 "priority": .number(Double(priority)),

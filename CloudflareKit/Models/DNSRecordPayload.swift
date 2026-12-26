@@ -20,6 +20,6 @@ struct DNSRecordPayload: Encodable {
         proxied = input.proxied
         // PATCH leaves out nil fields, so removing a comment needs an explicit empty one.
         comment = input.comment ?? (original?.comment == nil ? nil : "")
-        priority = input.priority
+        priority = input.contentPriority ?? input.priority
     }
 }
