@@ -70,7 +70,12 @@ struct MainTabView: View {
                 resources = nil
             }
             if oldKey != newKey {
-                selectedTab = selectedTab.tabBarTab
+                if usesSidebar, let request = navigator.pendingRequest {
+                    selectedTab = request.destination.sidebarTab
+                    navigator.pendingRequest = nil
+                } else {
+                    selectedTab = selectedTab.tabBarTab
+                }
             }
         }
         .task(id: "\(accountKey)-\(usesSidebar)") {
@@ -91,10 +96,14 @@ struct MainTabView: View {
         }
         .onChange(of: navigator.pendingRequest, initial: true) { _, request in
             guard let request else { return }
+            let previousKey = accountKey
             session.selectAccount(id: request.accountId)
             if usesSidebar {
                 selectedTab = request.destination.sidebarTab
-                navigator.pendingRequest = nil
+                // Switching accounts resets the selection, so the request stays until that has happened.
+                if accountKey == previousKey {
+                    navigator.pendingRequest = nil
+                }
             } else {
                 selectedTab = request.destination.tab
             }
