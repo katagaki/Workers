@@ -57,7 +57,7 @@ public enum JSONValue: Codable, Hashable, Sendable {
         case .string(let value):
             return value
         case .number(let value):
-            return value.rounded() == value ? String(Int(value)) : String(value)
+            return Int(exactly: value).map(String.init) ?? String(value)
         case .bool(let value):
             return value ? "true" : "false"
         case .null:
